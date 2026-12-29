@@ -1,0 +1,63 @@
+{
+  "@@locale": "ar",
+  "appName": "بومبو",
+  "slogan": "نغسلها ونضحك",
+  "helloBombo": "هلا! أنا بومبو",
+  "askLanguage": "بأي لغة نحچي؟",
+  "start": "يلا نبدأ",
+  "welcome": "هلا بيك!",
+  "welcomeSub": "سيارتك تستاهل حمّام رغوة",
+  "changeLanguage": "تغيير اللغة",
+  "ourServices": "خدماتنا وأسعارنا",
+  "pickClass": "السعر والمدة حسب حجم سيارتك. اختر الفئة:",
+  "priceSoon": "السعر يُحدد قريباً",
+  "openingHours": "أوقات الدوام",
+  "hoursSoon": "لم تُحدد أوقات الدوام بعد",
+  "closed": "مغلق",
+  "bookingsPaused": "استقبال الحجوزات متوقف حالياً",
+  "offlineTitle": "ماكو إنترنت",
+  "offlineBody": "بومبو ما كدر يوصل للمحطة. تأكد من الاتصال وجرّب مرة ثانية.",
+  "errorTitle": "صار خلل",
+  "errorBody": "الخلل من عندنا مو منك. جرّب بعد شوية.",
+  "retry": "جرّب مرة ثانية",
+  "loading": "جارٍ التحميل",
+  "adminTitle": "إدارة بومبو",
+  "adminOverview": "حالة المحطة",
+  "apiConnected": "الخدمة متصلة",
+  "refresh": "تحديث",
+  "service": "الخدمة",
+  "price": "{amount} د.ع",
+  "@price": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "minutes": "{count} دقيقة",
+  "@minutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pricedCount": "{done} من {total} سعراً مُدخلاً",
+  "@pricedCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "day0": "الأحد",
+  "day1": "الاثنين",
+  "day2": "الثلاثاء",
+  "day3": "الأربعاء",
+  "day4": "الخميس",
+  "day5": "الجمعة",
+  "day6": "السبت"
+}

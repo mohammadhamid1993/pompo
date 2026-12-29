@@ -1,0 +1,21 @@
+name: bombo_customer
+description: "BOMBO Car Wash customer app."
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+environment:
+  sdk: ^3.14.4
+dependencies:
+  flutter:
+    sdk: flutter
+  bombo_core: any
+  bombo_design: any
+  bombo_l10n: any
+  flutter_riverpod: ^3.5.0
+  material_ui: ^1.14.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  shared_preferences_platform_interface: any
+flutter:
+  uses-material-design: true

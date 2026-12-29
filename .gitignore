@@ -1,0 +1,27 @@
+# Dart and Flutter
+.dart_tool/
+build/
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.metadata
+coverage/
+
+# Node, only a development tool here
+node_modules/
+.wrangler/
+
+# Secrets: only the examples are committed
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+*.p8
+*.p12
+*.mobileprovision
+
+.DS_Store

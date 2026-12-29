@@ -1,0 +1,12 @@
+name: bombo_workspace
+publish_to: none
+environment:
+  sdk: ^3.14.4
+workspace:
+  - apps/customer
+  - apps/admin
+  - packages/core
+  - packages/design
+  - packages/l10n
+dev_dependencies:
+  flutter_lints: ^6.0.0
