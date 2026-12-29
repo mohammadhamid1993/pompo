@@ -4,7 +4,9 @@ import 'package:bombo_l10n/bombo_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'account_screen.dart';
 import 'language_screen.dart';
+import 'sign_in_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -47,11 +49,12 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _Hero extends StatelessWidget {
+class _Hero extends ConsumerWidget {
   const _Hero();
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final texts = AppTexts.of(context);
+    final signedIn = ref.watch(sessionProvider).value != null;
     return PoolHeader(
       bubbles: const [
         (.09, .4, 20), (.9, .38, 26), (.85, .56, 12), //
@@ -62,6 +65,7 @@ class _Hero extends StatelessWidget {
         child: Column(
           children: [
             Row(
+              spacing: 8,
               children: [
                 Expanded(
                   child: Column(
@@ -79,6 +83,17 @@ class _Hero extends StatelessWidget {
                         ),
                       ),
                     ],
+                  ),
+                ),
+                BomboRoundButton(
+                  icon: 'user',
+                  tooltip: signedIn ? texts.account : texts.signIn,
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => signedIn
+                          ? const AccountScreen()
+                          : const SignInScreen(),
+                    ),
                   ),
                 ),
                 BomboRoundButton(

@@ -311,6 +311,258 @@ abstract class AppTexts {
   /// In ar, this message translates to:
   /// **'السبت'**
   String get day6;
+
+  /// No description provided for @phone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف'**
+  String get phone;
+
+  /// No description provided for @password.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get password;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الجديدة'**
+  String get newPassword;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الحالية'**
+  String get currentPassword;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'8 أحرف أو أكثر'**
+  String get passwordHint;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار كلمة المرور'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء كلمة المرور'**
+  String get hidePassword;
+
+  /// No description provided for @fullName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم الكامل'**
+  String get fullName;
+
+  /// No description provided for @signIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get signIn;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'هلا بيك من جديد'**
+  String get signInTitle;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب'**
+  String get createAccount;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلي نتعرّف'**
+  String get registerTitle;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'عندي حساب'**
+  String get haveAccount;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيت كلمة المرور؟'**
+  String get forgotPassword;
+
+  /// No description provided for @recoverTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نرجّع حسابك'**
+  String get recoverTitle;
+
+  /// No description provided for @recoverBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رقمك، وتوصلك من المحطة رسالة واتساب بيها رمز.'**
+  String get recoverBody;
+
+  /// No description provided for @requestCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب الرمز'**
+  String get requestCode;
+
+  /// No description provided for @haveCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'عندي رمز'**
+  String get haveCode;
+
+  /// No description provided for @codeRequested.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا كان لرقمك حساب، راح يوصلك الرمز على واتساب من المحطة. ارجع هنا واكتبه.'**
+  String get codeRequested;
+
+  /// No description provided for @code.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز (8 أرقام)'**
+  String get code;
+
+  /// No description provided for @setPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ كلمة المرور'**
+  String get setPassword;
+
+  /// No description provided for @account.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابي'**
+  String get account;
+
+  /// No description provided for @editName.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الاسم'**
+  String get editName;
+
+  /// No description provided for @phoneFixed.
+  ///
+  /// In ar, this message translates to:
+  /// **'لتغيير رقمك راجع المحطة.'**
+  String get phoneFixed;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير كلمة المرور'**
+  String get changePassword;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت كلمة المرور، وانتهت الجلسات على الأجهزة الأخرى.'**
+  String get passwordChanged;
+
+  /// No description provided for @nameSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'انحفظ الاسم'**
+  String get nameSaved;
+
+  /// No description provided for @signOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get signOut;
+
+  /// No description provided for @save.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get cancel;
+
+  /// No description provided for @back.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get back;
+
+  /// No description provided for @errorName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم من حرفين إلى 80 حرفاً'**
+  String get errorName;
+
+  /// No description provided for @errorPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رقم موبايل عراقي مثل 07701234567'**
+  String get errorPhone;
+
+  /// No description provided for @errorPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور من 8 إلى 128 حرفاً'**
+  String get errorPassword;
+
+  /// No description provided for @errorCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز 8 أرقام'**
+  String get errorCode;
+
+  /// No description provided for @errorCredentials.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف أو كلمة المرور غير صحيحة'**
+  String get errorCredentials;
+
+  /// No description provided for @errorPhoneTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الرقم مسجّل عندنا. سجّل دخولك، وإذا ما عندك كلمة مرور اطلب رمزاً من صفحة «نسيت كلمة المرور».'**
+  String get errorPhoneTaken;
+
+  /// No description provided for @errorWrongPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الحالية غير صحيحة'**
+  String get errorWrongPassword;
+
+  /// No description provided for @errorBadCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز غير صحيح أو انتهت صلاحيته'**
+  String get errorBadCode;
+
+  /// No description provided for @errorRateLimited.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كثيرة. انتظر ربع ساعة ثم جرّب.'**
+  String get errorRateLimited;
+
+  /// No description provided for @errorSignedOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت جلستك. سجّل دخولك من جديد.'**
+  String get errorSignedOut;
+
+  /// No description provided for @adminSignInBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الصفحة لمدير المحطة فقط'**
+  String get adminSignInBody;
 }
 
 class _AppTextsDelegate extends LocalizationsDelegate<AppTexts> {

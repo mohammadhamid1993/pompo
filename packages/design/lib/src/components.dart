@@ -3,7 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'art.dart';
 import 'theme.dart';
 
-/// The yellow sponge button. It sinks onto its shadow when pressed.
+/// The yellow sponge button. It sinks onto its shadow when pressed. Without
+/// [onPressed] it is faded and does nothing.
 class BomboButton extends StatefulWidget {
   const BomboButton({
     super.key,
@@ -13,7 +14,7 @@ class BomboButton extends StatefulWidget {
   });
   final String label;
   final String? icon;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   @override
   State<BomboButton> createState() => _BomboButtonState();
 }
@@ -25,7 +26,7 @@ class _BomboButtonState extends State<BomboButton> {
   @override
   Widget build(BuildContext context) {
     const radius = BorderRadius.all(Radius.circular(27));
-    return Padding(
+    final button = Padding(
       padding: const EdgeInsets.only(bottom: _depth),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 70),
@@ -69,6 +70,11 @@ class _BomboButtonState extends State<BomboButton> {
           ),
         ),
       ),
+    );
+    if (widget.onPressed != null) return button;
+    return Semantics(
+      enabled: false,
+      child: Opacity(opacity: .55, child: button),
     );
   }
 }
@@ -145,6 +151,183 @@ class BomboRoundButton extends StatelessWidget {
     style: IconButton.styleFrom(
       backgroundColor: Colors.white,
       fixedSize: const Size(44, 44),
+    ),
+  );
+}
+
+/// The top of a page that was opened from another: back, Bombo and a title.
+class BomboPageHeader extends StatelessWidget {
+  const BomboPageHeader({
+    super.key,
+    required this.mood,
+    required this.title,
+    required this.backLabel,
+  });
+  final BomboMood mood;
+  final String title, backLabel;
+  @override
+  Widget build(BuildContext context) => PoolHeader(
+    bubbles: const [(.88, .3, 22), (.8, .62, 10), (.12, .66, 16)],
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 44),
+      child: Column(
+        children: [
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: BomboRoundButton(
+              // "back" is drawn for right to left, "fwd" is its mirror image.
+              icon: Directionality.of(context) == TextDirection.rtl
+                  ? 'back'
+                  : 'fwd',
+              tooltip: backLabel,
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+          ),
+          Bombo(mood, size: 130),
+          Text(
+            title,
+            style: BomboText.h1.copyWith(color: Colors.white),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// What went wrong with a whole form, above its button.
+class BomboProblem extends StatelessWidget {
+  const BomboProblem(this.text, {super.key});
+  final String text;
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: BomboColors.bomboPale,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Text(text, style: BomboText.body),
+    ),
+  );
+}
+
+/// A labelled input. [error] appears under it and turns it red.
+class BomboField extends StatelessWidget {
+  const BomboField({
+    super.key,
+    required this.label,
+    required this.controller,
+    this.error,
+    this.hint,
+    this.keyboardType,
+    this.autofillHints,
+    this.leftToRight = false,
+    this.obscure = false,
+    this.suffix,
+    this.onSubmitted,
+  });
+  final String label;
+  final TextEditingController controller;
+  final String? error, hint;
+  final TextInputType? keyboardType;
+  final Iterable<String>? autofillHints;
+
+  /// Phone numbers and codes read left to right in every language.
+  final bool leftToRight;
+  final bool obscure;
+  final Widget? suffix;
+
+  /// Given to the last field of a form only; the others move to the next one.
+  final VoidCallback? onSubmitted;
+
+  @override
+  Widget build(BuildContext context) {
+    OutlineInputBorder border(Color color, double width) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(18),
+      borderSide: BorderSide(color: color, width: width),
+    );
+    return TextField(
+      controller: controller,
+      keyboardType: keyboardType,
+      autofillHints: autofillHints,
+      textDirection: leftToRight ? TextDirection.ltr : null,
+      textAlign: leftToRight && Directionality.of(context) == TextDirection.rtl
+          ? TextAlign.right
+          : TextAlign.start,
+      obscureText: obscure,
+      autocorrect: false,
+      enableSuggestions: !obscure,
+      textInputAction: onSubmitted == null
+          ? TextInputAction.next
+          : TextInputAction.done,
+      onSubmitted: onSubmitted == null ? null : (_) => onSubmitted!(),
+      style: BomboText.body,
+      decoration: InputDecoration(
+        labelText: label,
+        labelStyle: BomboText.body.copyWith(color: BomboColors.inkSoft),
+        helperText: hint,
+        helperStyle: BomboText.small.copyWith(color: BomboColors.inkSoft),
+        helperMaxLines: 3,
+        errorText: error,
+        errorStyle: BomboText.small.copyWith(color: BomboColors.bomboDark),
+        errorMaxLines: 3,
+        suffixIcon: suffix,
+        filled: true,
+        fillColor: Colors.white,
+        enabledBorder: border(BomboColors.line, 1.5),
+        focusedBorder: border(BomboColors.deep, 2.5),
+        errorBorder: border(BomboColors.bomboDark, 1.5),
+        focusedErrorBorder: border(BomboColors.bomboDark, 2.5),
+      ),
+    );
+  }
+}
+
+/// A password that can be shown while typing it.
+class BomboPasswordField extends StatefulWidget {
+  const BomboPasswordField({
+    super.key,
+    required this.label,
+    required this.controller,
+    required this.showLabel,
+    required this.hideLabel,
+    this.isNew = false,
+    this.error,
+    this.hint,
+    this.onSubmitted,
+  });
+  final String label, showLabel, hideLabel;
+  final TextEditingController controller;
+  final bool isNew;
+  final String? error, hint;
+  final VoidCallback? onSubmitted;
+  @override
+  State<BomboPasswordField> createState() => _BomboPasswordFieldState();
+}
+
+class _BomboPasswordFieldState extends State<BomboPasswordField> {
+  bool _shown = false;
+  @override
+  Widget build(BuildContext context) => BomboField(
+    label: widget.label,
+    controller: widget.controller,
+    error: widget.error,
+    hint: widget.hint,
+    obscure: !_shown,
+    keyboardType: TextInputType.visiblePassword,
+    autofillHints: [
+      widget.isNew ? AutofillHints.newPassword : AutofillHints.password,
+    ],
+    onSubmitted: widget.onSubmitted,
+    suffix: IconButton(
+      onPressed: () => setState(() => _shown = !_shown),
+      tooltip: _shown ? widget.hideLabel : widget.showLabel,
+      icon: Icon(
+        _shown ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+        color: BomboColors.inkSoft,
+      ),
     ),
   );
 }

@@ -123,4 +123,134 @@ class AppTextsAr extends AppTexts {
 
   @override
   String get day6 => 'السبت';
+
+  @override
+  String get phone => 'رقم الهاتف';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get newPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get currentPassword => 'كلمة المرور الحالية';
+
+  @override
+  String get passwordHint => '8 أحرف أو أكثر';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get fullName => 'الاسم الكامل';
+
+  @override
+  String get signIn => 'تسجيل الدخول';
+
+  @override
+  String get signInTitle => 'هلا بيك من جديد';
+
+  @override
+  String get createAccount => 'إنشاء حساب';
+
+  @override
+  String get registerTitle => 'خلي نتعرّف';
+
+  @override
+  String get haveAccount => 'عندي حساب';
+
+  @override
+  String get forgotPassword => 'نسيت كلمة المرور؟';
+
+  @override
+  String get recoverTitle => 'نرجّع حسابك';
+
+  @override
+  String get recoverBody =>
+      'اكتب رقمك، وتوصلك من المحطة رسالة واتساب بيها رمز.';
+
+  @override
+  String get requestCode => 'اطلب الرمز';
+
+  @override
+  String get haveCode => 'عندي رمز';
+
+  @override
+  String get codeRequested =>
+      'إذا كان لرقمك حساب، راح يوصلك الرمز على واتساب من المحطة. ارجع هنا واكتبه.';
+
+  @override
+  String get code => 'الرمز (8 أرقام)';
+
+  @override
+  String get setPassword => 'احفظ كلمة المرور';
+
+  @override
+  String get account => 'حسابي';
+
+  @override
+  String get editName => 'تعديل الاسم';
+
+  @override
+  String get phoneFixed => 'لتغيير رقمك راجع المحطة.';
+
+  @override
+  String get changePassword => 'تغيير كلمة المرور';
+
+  @override
+  String get passwordChanged =>
+      'تغيّرت كلمة المرور، وانتهت الجلسات على الأجهزة الأخرى.';
+
+  @override
+  String get nameSaved => 'انحفظ الاسم';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get back => 'رجوع';
+
+  @override
+  String get errorName => 'الاسم من حرفين إلى 80 حرفاً';
+
+  @override
+  String get errorPhone => 'اكتب رقم موبايل عراقي مثل 07701234567';
+
+  @override
+  String get errorPassword => 'كلمة المرور من 8 إلى 128 حرفاً';
+
+  @override
+  String get errorCode => 'الرمز 8 أرقام';
+
+  @override
+  String get errorCredentials => 'رقم الهاتف أو كلمة المرور غير صحيحة';
+
+  @override
+  String get errorPhoneTaken =>
+      'هذا الرقم مسجّل عندنا. سجّل دخولك، وإذا ما عندك كلمة مرور اطلب رمزاً من صفحة «نسيت كلمة المرور».';
+
+  @override
+  String get errorWrongPassword => 'كلمة المرور الحالية غير صحيحة';
+
+  @override
+  String get errorBadCode => 'الرمز غير صحيح أو انتهت صلاحيته';
+
+  @override
+  String get errorRateLimited => 'محاولات كثيرة. انتظر ربع ساعة ثم جرّب.';
+
+  @override
+  String get errorSignedOut => 'انتهت جلستك. سجّل دخولك من جديد.';
+
+  @override
+  String get adminSignInBody => 'هذه الصفحة لمدير المحطة فقط';
 }

@@ -16,6 +16,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_secure_storage: any
+  http: any
   shared_preferences_platform_interface: any
 flutter:
   uses-material-design: true

@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
-import app from "../src/index";
+import { app } from "../src/index";
 import type { Catalog } from "../src/catalog";
 
 const get = (path: string, headers: Record<string, string> = {}) => app.request(path, { headers }, env);

@@ -4,6 +4,7 @@ import 'package:bombo_l10n/bombo_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'sign_in_screen.dart';
 import 'status_screen.dart';
 
 class AdminApp extends ConsumerWidget {
@@ -16,6 +17,12 @@ class AdminApp extends ConsumerWidget {
     locale: ref.watch(localeProvider) ?? const Locale('ar'),
     supportedLocales: bomboLocales.keys,
     localizationsDelegates: bomboLocalizationsDelegates,
-    home: const StatusScreen(),
+    home: switch (ref.watch(sessionProvider)) {
+      AsyncValue(isLoading: true) => const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      ),
+      AsyncValue(value: null) => const AdminSignInScreen(),
+      _ => const StatusScreen(),
+    },
   );
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bombo_core/bombo_core.dart';
 import 'package:bombo_design/bombo_design.dart';
 import 'package:bombo_l10n/bombo_l10n.dart';
@@ -17,6 +19,7 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
 
   Future<void> _confirm() async {
     await ref.read(localeProvider.notifier).choose(_choice);
+    unawaited(ref.read(sessionProvider.notifier).syncLocale());
     widget.onDone?.call();
   }
 

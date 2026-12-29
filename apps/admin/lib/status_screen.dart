@@ -4,15 +4,16 @@ import 'package:bombo_l10n/bombo_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Read-only, public information until the manager can sign in: whether the
-/// service answers, and which prices are still missing.
+import 'language_menu.dart';
+
+/// Read-only for now: whether the service answers, and which prices are still
+/// missing.
 class StatusScreen extends ConsumerWidget {
   const StatusScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final texts = AppTexts.of(context);
     final catalog = ref.watch(catalogProvider);
-    final current = Localizations.localeOf(context);
     return Scaffold(
       body: ListView(
         padding: EdgeInsets.zero,
@@ -32,15 +33,16 @@ class StatusScreen extends ConsumerWidget {
                       style: BomboText.h2.copyWith(color: Colors.white),
                     ),
                   ),
-                  PopupMenuButton<Locale>(
-                    tooltip: texts.changeLanguage,
-                    icon: const BomboIcon('globe', color: Colors.white),
-                    initialValue: current,
-                    onSelected: ref.read(localeProvider.notifier).choose,
-                    itemBuilder: (_) => [
-                      for (final MapEntry(:key, :value) in bomboLocales.entries)
-                        PopupMenuItem(value: key, child: Text(value)),
-                    ],
+                  const LanguageMenu(),
+                  TextButton(
+                    onPressed: ref.read(sessionProvider.notifier).logout,
+                    child: Text(
+                      texts.signOut,
+                      style: BomboText.small.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                 ],
               ),

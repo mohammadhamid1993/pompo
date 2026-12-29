@@ -7,6 +7,8 @@
     "check": "tsc --noEmit",
     "test": "vitest run",
     "types": "wrangler types",
+    "admin:local": "wrangler d1 migrations apply DB --local && node scripts/set-admin.ts --local",
+    "admin:remote": "node scripts/set-admin.ts --remote",
     "seed:local": "wrangler d1 execute DB --local --file seeds/local_sample.sql"
   },
   "dependencies": {
@@ -14,6 +16,7 @@
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.13.2",
+    "@types/node": "^22.20.8",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2",
     "wrangler": "^4.177.0"

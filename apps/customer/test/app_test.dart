@@ -4,6 +4,7 @@ import 'package:bombo_customer/screens/home_screen.dart';
 import 'package:bombo_customer/screens/language_screen.dart';
 import 'package:bombo_customer/screens/splash_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -35,10 +36,11 @@ const _catalog = Catalog(
 );
 
 void main() {
-  setUp(
-    () => SharedPreferencesAsyncPlatform.instance =
-        InMemorySharedPreferencesAsync.empty(),
-  );
+  setUp(() {
+    FlutterSecureStorage.setMockInitialValues({});
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
 
   Future<void> open(
     WidgetTester tester, {

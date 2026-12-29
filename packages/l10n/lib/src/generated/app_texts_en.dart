@@ -124,4 +124,135 @@ class AppTextsEn extends AppTexts {
 
   @override
   String get day6 => 'Saturday';
+
+  @override
+  String get phone => 'Phone number';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get passwordHint => '8 characters or more';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signInTitle => 'Welcome back';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get registerTitle => 'Let\'s get to know you';
+
+  @override
+  String get haveAccount => 'I already have an account';
+
+  @override
+  String get forgotPassword => 'Forgot your password?';
+
+  @override
+  String get recoverTitle => 'Recover your account';
+
+  @override
+  String get recoverBody =>
+      'Enter your number and the station will send you a code on WhatsApp.';
+
+  @override
+  String get requestCode => 'Request a code';
+
+  @override
+  String get haveCode => 'I have a code';
+
+  @override
+  String get codeRequested =>
+      'If your number has an account, the station will send you a code on WhatsApp. Come back and enter it here.';
+
+  @override
+  String get code => 'Code (8 digits)';
+
+  @override
+  String get setPassword => 'Save password';
+
+  @override
+  String get account => 'My account';
+
+  @override
+  String get editName => 'Edit name';
+
+  @override
+  String get phoneFixed => 'To change your number, ask the station.';
+
+  @override
+  String get changePassword => 'Change password';
+
+  @override
+  String get passwordChanged =>
+      'Password changed. Other devices have been signed out.';
+
+  @override
+  String get nameSaved => 'Name saved';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get errorName => 'The name must be 2 to 80 characters';
+
+  @override
+  String get errorPhone => 'Enter an Iraqi mobile number, like 07701234567';
+
+  @override
+  String get errorPassword => 'The password must be 8 to 128 characters';
+
+  @override
+  String get errorCode => 'The code is 8 digits';
+
+  @override
+  String get errorCredentials => 'The phone number or password is wrong';
+
+  @override
+  String get errorPhoneTaken =>
+      'This number is already registered. Sign in, or if you have no password, request a code under \"Forgot your password?\".';
+
+  @override
+  String get errorWrongPassword => 'The current password is wrong';
+
+  @override
+  String get errorBadCode => 'The code is wrong or has expired';
+
+  @override
+  String get errorRateLimited =>
+      'Too many attempts. Wait a quarter of an hour and try again.';
+
+  @override
+  String get errorSignedOut => 'Your session has ended. Please sign in again.';
+
+  @override
+  String get adminSignInBody => 'This page is for the station manager only';
 }
