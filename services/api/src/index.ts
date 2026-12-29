@@ -4,11 +4,14 @@ import { etag } from "hono/etag";
 import { secureHeaders } from "hono/secure-headers";
 import { admin } from "./admin";
 import { auth, me } from "./auth";
-import { readCatalog } from "./catalog";
+import { readCatalog, readProducts } from "./catalog";
 import { cleanUp } from "./cleanup";
+import { customer } from "./customer";
 import type { Env } from "./env";
 import { ApiError, type App } from "./http";
+import { changeLane } from "./lane";
 import { media } from "./media";
+import { vehicles } from "./vehicles";
 
 export const app = new Hono<App>();
 
@@ -29,10 +32,16 @@ app.get("/v1/health", async (c) => {
 app.get("/v1/catalog", etag(), async (c) =>
   c.json(await readCatalog(c.env.DB), 200, { "Cache-Control": "public, max-age=60" }));
 
+// Stock changes with every sale, so this one is always checked again; the ETag keeps the answer small.
+app.get("/v1/products", etag(), async (c) =>
+  c.json({ products: await readProducts(c.env.DB) }, 200, { "Cache-Control": "no-cache" }));
+
 app.route("/v1/auth", auth);
 app.route("/v1/me", me);
 app.route("/v1/admin", admin);
 app.route("/v1/media", media);
+app.route("/v1/vehicles", vehicles);
+app.route("/v1", customer);
 
 // Errors carry a stable code; the apps translate it. Internal details stay in the log.
 app.notFound((c) => c.json({ error: { code: "NOT_FOUND" } }, 404));
@@ -48,5 +57,6 @@ app.onError((error, c) => {
 
 export default {
   fetch: app.fetch,
-  scheduled: (_event, env) => cleanUp(env),
+  // Every minute the queue is brought up to date; once a night the clean-up runs.
+  scheduled: (event, env) => event.cron === "* * * * *" ? changeLane(env.DB) : cleanUp(env),
 } satisfies ExportedHandler<Env>;

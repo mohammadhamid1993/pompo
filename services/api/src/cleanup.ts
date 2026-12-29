@@ -1,5 +1,6 @@
 import type { Env } from "./env";
 import { now } from "./http";
+import { releaseHolds } from "./sales";
 
 const DAY = 86400;
 
@@ -9,7 +10,9 @@ export async function cleanUp({ DB, MEDIA }: Env): Promise<void> {
   await DB.batch([
     DB.prepare("DELETE FROM sessions WHERE expires_at < ?1 OR revoked_at < ?1").bind(yesterday),
     DB.prepare("DELETE FROM rate_limits WHERE window_start < ?").bind(yesterday),
+    DB.prepare("DELETE FROM idempotency_keys WHERE created_at < ?").bind(yesterday - 6 * DAY),
   ]);
+  await releaseHolds(DB);
   const { results } = await DB.prepare(`DELETE FROM media WHERE id IN (
       SELECT m.id FROM media m WHERE m.purpose = 'wash_photo' AND m.created_at < ?
         AND NOT EXISTS (SELECT 1 FROM wash_job_photos p WHERE p.media_id = m.id) LIMIT 500)

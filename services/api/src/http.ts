@@ -64,3 +64,50 @@ export function readLocale(input: Input): Language {
   if (locale !== "ar" && locale !== "en" && locale !== "ckb") throw invalid("locale");
   return locale;
 }
+
+/** One line of text, trimmed. */
+export function readText(input: Input, field: string, min: number, max: number): string {
+  const value = text(input, field).trim().replace(/\s+/g, " "), length = [...value].length;
+  if (length < min || length > max || /\p{Cc}/u.test(value)) throw invalid(field);
+  return value;
+}
+export function readInt(input: Input, field: string, min: number, max: number): number {
+  const value = input[field];
+  if (typeof value !== "number" || !Number.isInteger(value) || value < min || value > max) throw invalid(field);
+  return value;
+}
+export function readFlag(input: Input, field: string): boolean {
+  const value = input[field] ?? false;
+  if (typeof value !== "boolean") throw invalid(field);
+  return value;
+}
+export function readIds(input: Input, field: string, max: number): string[] {
+  const value = input[field] ?? [];
+  if (!Array.isArray(value) || value.length > max || value.some((v) => typeof v !== "string" || !v || v.length > 64)
+    || new Set(value).size !== value.length) throw invalid(field);
+  return value as string[];
+}
+export function readProducts(input: Input): { id: string; quantity: number }[] {
+  const value = input.products ?? [];
+  if (!Array.isArray(value) || value.length > 30) throw invalid("products");
+  const list = value.map((v: unknown) => {
+    if (typeof v !== "object" || v === null) throw invalid("products");
+    return { id: readText(v as Input, "id", 1, 64), quantity: readInt(v as Input, "quantity", 1, 99) };
+  });
+  if (new Set(list.map((p) => p.id)).size !== list.length) throw invalid("products");
+  return list;
+}
+export function readText3(input: Input, field: string, min: number, max: number): [string, string, string] {
+  const value = input[field];
+  if (typeof value !== "object" || value === null) throw invalid(field);
+  try {
+    return [readText(value as Input, "ar", min, max), readText(value as Input, "en", min, max), readText(value as Input, "ckb", min, max)];
+  } catch { throw invalid(field); }
+}
+
+/** Newest first, by time then id. The cursor is the last row already shown. */
+export const PAGE = 20;
+export const readCursor = (c: Context<App>): [number, string] => {
+  const [, at, id] = /^(\d{1,12})_([\w-]{1,64})$/.exec(c.req.query("cursor") ?? "") ?? [];
+  return at ? [Number(at), id!] : [Number.MAX_SAFE_INTEGER, ""];
+};
