@@ -6,10 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'form_page.dart';
-import 'sign_in_screen.dart';
-
-void _say(BuildContext context, String text) =>
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+import 'language_screen.dart';
+import 'vehicles_screen.dart';
 
 class AccountScreen extends ConsumerWidget {
   const AccountScreen({super.key});
@@ -18,23 +16,25 @@ class AccountScreen extends ConsumerWidget {
     final texts = AppTexts.of(context);
     final account = ref.watch(sessionProvider).value;
     final navigator = Navigator.of(context);
+    final language = TextButton(
+      onPressed: () => navigator.push(
+        MaterialPageRoute<void>(
+          builder: (context) =>
+              LanguageScreen(onDone: () => Navigator.of(context).pop()),
+        ),
+      ),
+      child: Text(texts.changeLanguage),
+    );
     if (account == null) {
-      // The server ended the session while this page was open.
       return FormPage(
-        mood: BomboMood.sad,
+        isTab: true,
+        mood: BomboMood.happy,
         title: texts.account,
-        children: [
-          Text(texts.errorSignedOut, textAlign: TextAlign.center),
-          BomboButton(
-            label: texts.signIn,
-            onPressed: () => navigator.pushReplacement(
-              MaterialPageRoute<void>(builder: (_) => const SignInScreen()),
-            ),
-          ),
-        ],
+        children: [const SignInPrompt(), language],
       );
     }
     return FormPage(
+      isTab: true,
       mood: BomboMood.shiny,
       title: texts.account,
       children: [
@@ -57,17 +57,21 @@ class AccountScreen extends ConsumerWidget {
           ),
         ),
         BomboButton(
-          label: texts.changePassword,
-          icon: 'lock',
+          label: texts.myCars,
+          icon: 'car',
           onPressed: () => navigator.push(
-            MaterialPageRoute<void>(builder: (_) => const PasswordScreen()),
+            MaterialPageRoute<void>(builder: (_) => const VehiclesScreen()),
           ),
         ),
         TextButton(
-          onPressed: () {
-            navigator.pop();
-            ref.read(sessionProvider.notifier).logout();
-          },
+          onPressed: () => navigator.push(
+            MaterialPageRoute<void>(builder: (_) => const PasswordScreen()),
+          ),
+          child: Text(texts.changePassword),
+        ),
+        language,
+        TextButton(
+          onPressed: ref.read(sessionProvider.notifier).logout,
           child: Text(
             texts.signOut,
             style: const TextStyle(color: BomboColors.bomboDark),
@@ -99,7 +103,7 @@ class _NameCardState extends ConsumerState<_NameCard> with Submitting {
     final session = ref.read(sessionProvider.notifier);
     if (!await submit(() => session.rename(_name.text)) || !mounted) return;
     setState(() => _editing = false);
-    _say(context, AppTexts.of(context).nameSaved);
+    say(context, AppTexts.of(context).nameSaved);
   }
 
   @override
@@ -182,7 +186,7 @@ class _PasswordScreenState extends ConsumerState<PasswordScreen>
     );
     if (!done || !mounted) return;
     TextInput.finishAutofillContext();
-    _say(context, AppTexts.of(context).passwordChanged);
+    say(context, AppTexts.of(context).passwordChanged);
     Navigator.of(context).pop();
   }
 

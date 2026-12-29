@@ -4,9 +4,10 @@ import 'package:bombo_l10n/bombo_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'account_screen.dart';
+import 'booking_screen.dart';
 import 'language_screen.dart';
-import 'sign_in_screen.dart';
+import 'order_screen.dart';
+import 'orders_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -16,7 +17,9 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       body: RefreshIndicator(
         onRefresh: () async {
-          ref.invalidate(catalogProvider);
+          ref
+            ..invalidate(catalogProvider)
+            ..invalidate(ordersProvider);
           try {
             await ref.read(catalogProvider.future);
           } on ApiException {
@@ -49,12 +52,11 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _Hero extends ConsumerWidget {
+class _Hero extends StatelessWidget {
   const _Hero();
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final texts = AppTexts.of(context);
-    final signedIn = ref.watch(sessionProvider).value != null;
     return PoolHeader(
       bubbles: const [
         (.09, .4, 20), (.9, .38, 26), (.85, .56, 12), //
@@ -83,17 +85,6 @@ class _Hero extends ConsumerWidget {
                         ),
                       ),
                     ],
-                  ),
-                ),
-                BomboRoundButton(
-                  icon: 'user',
-                  tooltip: signedIn ? texts.account : texts.signIn,
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => signedIn
-                          ? const AccountScreen()
-                          : const SignInScreen(),
-                    ),
                   ),
                 ),
                 BomboRoundButton(
@@ -151,14 +142,14 @@ class _Failure extends ConsumerWidget {
   }
 }
 
-class _CatalogView extends StatefulWidget {
+class _CatalogView extends ConsumerStatefulWidget {
   const _CatalogView(this.catalog);
   final Catalog catalog;
   @override
-  State<_CatalogView> createState() => _CatalogViewState();
+  ConsumerState<_CatalogView> createState() => _CatalogViewState();
 }
 
-class _CatalogViewState extends State<_CatalogView> {
+class _CatalogViewState extends ConsumerState<_CatalogView> {
   late String _classCode = widget.catalog.vehicleClasses.first.code;
 
   @override
@@ -173,6 +164,15 @@ class _CatalogViewState extends State<_CatalogView> {
           BomboCard(child: Text(texts.bookingsPaused, style: BomboText.h3)),
           const SizedBox(height: 16),
         ],
+        if (!catalog.bookingsPaused) ...[
+          BomboButton(
+            label: texts.bookWash,
+            icon: 'calendar',
+            onPressed: () => openBooking(context, ref),
+          ),
+          const SizedBox(height: 16),
+        ],
+        const _LiveWash(),
         Text(texts.ourServices, style: BomboText.h2),
         Text(
           texts.pickClass,
@@ -227,6 +227,26 @@ class _CatalogViewState extends State<_CatalogView> {
       ],
     ),
   );
+}
+
+/// The signed-in customer's next wash, if there is one.
+class _LiveWash extends ConsumerWidget {
+  const _LiveWash();
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(sessionProvider).value == null) return const SizedBox();
+    final orders = ref.watch(ordersProvider).value?.items ?? const <Order>[];
+    final live = orders.where((o) => o.wash?.isLive ?? false).toList()
+      ..sort((a, b) => a.wash!.start.compareTo(b.wash!.start));
+    if (live.isEmpty) return const SizedBox();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: OrderCard(
+        live.first,
+        onTap: () => openOrder(context, live.first.id),
+      ),
+    );
+  }
 }
 
 class _ServiceRow extends StatelessWidget {

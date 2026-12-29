@@ -30,6 +30,8 @@ class WashService {
     required this.name,
     required this.description,
     required this.prices,
+    this.includes = const [],
+    this.isWash = true,
   });
   factory WashService.fromJson(Map<String, dynamic> json) => WashService(
     id: json['id'] as String,
@@ -46,12 +48,20 @@ class WashService {
         ),
       );
     }),
+    includes: (json['includes'] as List<dynamic>).cast<String>(),
+    isWash: json['isWash'] as bool,
   );
   final String id, icon;
   final Text3 name, description;
 
   /// By vehicle class. A missing class has no price yet and cannot be booked.
   final Map<String, ServicePrice> prices;
+
+  /// Services this one already contains; they cannot be booked beside it.
+  final List<String> includes;
+
+  /// Whether it earns a loyalty stamp and can be the free wash.
+  final bool isWash;
 }
 
 class VehicleClass {

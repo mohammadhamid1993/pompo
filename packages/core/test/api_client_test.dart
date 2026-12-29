@@ -41,6 +41,8 @@ void main() {
             'prices': {
               'sedan': {'price': 25000, 'durationMin': 50},
             },
+            'includes': ['exterior'],
+            'isWash': true,
           },
         ],
       });

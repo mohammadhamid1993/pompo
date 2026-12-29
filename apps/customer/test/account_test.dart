@@ -64,6 +64,9 @@ void main() {
                     ? <String, dynamic>{}
                     : jsonDecode(request.body) as Map<String, dynamic>;
                 sent.add((request.url.path, body));
+                if (request.url.path == '/v1/orders') {
+                  return _json({'items': <Object>[], 'nextCursor': null});
+                }
                 return api[request.url.path]!(body);
               }),
             ),
@@ -95,7 +98,8 @@ void main() {
       }),
       '/v1/auth/logout': (_) => http.Response('', 204),
     });
-    await press(tester, find.byTooltip('Sign in'));
+    await press(tester, find.text('My account'));
+    await press(tester, button('Sign in'));
     await press(tester, find.text('Create account'));
     await tester.enterText(field('Full name'), 'Sara Ali');
     await tester.enterText(field('Phone number'), '1');
@@ -111,15 +115,13 @@ void main() {
     expect(find.byType(SignInScreen), findsNothing);
     expect(sent.last.$2['locale'], 'en');
 
-    await press(tester, find.byTooltip('My account'));
     expect(find.text('07701234567'), findsOneWidget);
     await press(tester, find.byTooltip('Edit name'));
     await tester.enterText(field('Full name'), 'Sara Hassan');
     await press(tester, button('Save'));
     expect(find.text('Sara Hassan'), findsOneWidget);
     await press(tester, find.text('Sign out'));
-    expect(find.byType(AccountScreen), findsNothing);
-    expect(find.byTooltip('Sign in'), findsOneWidget);
+    expect(find.text('Sign in to continue'), findsOneWidget);
   });
 
   testWidgets('recovers an account with a code from the station', (
@@ -131,7 +133,8 @@ void main() {
       '/v1/auth/password-reset/confirm': (body) =>
           body['code'] == '12345678' ? _signedIn : _refused('BAD_CODE'),
     });
-    await press(tester, find.byTooltip('Sign in'));
+    await press(tester, find.text('My account'));
+    await press(tester, button('Sign in'));
     await tester.enterText(field('Phone number'), '07701234567');
     await tester.enterText(field('Password'), 'wrong');
     await press(tester, button('Sign in'));
@@ -147,7 +150,7 @@ void main() {
     await tester.enterText(field('Code (8 digits)'), '12345678');
     await press(tester, button('Save password'));
     expect(find.byType(RecoverScreen), findsNothing);
-    expect(find.byTooltip('My account'), findsOneWidget);
+    expect(find.text('Sara Ali'), findsOneWidget);
   });
 
   testWidgets('says so when the session has ended, and offers to sign in', (
@@ -157,15 +160,15 @@ void main() {
       '/v1/auth/login': (_) => _signedIn,
       '/v1/me/password': (_) => _refused('UNAUTHENTICATED'),
     });
-    await press(tester, find.byTooltip('Sign in'));
+    await press(tester, find.text('My account'));
     await press(tester, button('Sign in'));
-    await press(tester, find.byTooltip('My account'));
-    await press(tester, button('Change password'));
+    await press(tester, button('Sign in'));
+    await press(tester, find.text('Change password'));
     await press(tester, button('Save'));
     const ended = 'Your session has ended. Please sign in again.';
     expect(find.text(ended), findsOneWidget);
     await press(tester, find.byTooltip('Back'));
-    expect(find.text(ended), findsOneWidget);
+    expect(find.text('Sign in to continue'), findsOneWidget);
     await press(tester, button('Sign in'));
     expect(find.byType(SignInScreen), findsOneWidget);
   });

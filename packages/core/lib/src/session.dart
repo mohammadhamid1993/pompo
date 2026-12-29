@@ -24,6 +24,7 @@ class SessionNotifier extends AsyncNotifier<Account?> {
 
   @override
   Future<Account?> build() async {
+    _api.onSessionEnded = () => unawaited(_close());
     final session = await _read();
     if (session == null) return null;
     _api.token = session.token;
@@ -36,11 +37,10 @@ class SessionNotifier extends AsyncNotifier<Account?> {
   /// Fetches the account again. Failing to reach the server changes nothing.
   Future<void> refresh() async {
     try {
-      final account = await _guard(_api.me);
-      await _update(account);
+      await _update(await _api.me());
       await syncLocale();
     } on ApiException {
-      // [_guard] has already ended a session the server refused.
+      // A session the server refused has already ended, see [build].
     }
   }
 
@@ -50,7 +50,7 @@ class SessionNotifier extends AsyncNotifier<Account?> {
     if (locale == null || state.value == null) return;
     if (state.value!.locale == locale) return;
     try {
-      await _update(await _guard(() => _api.updateMe(locale: locale)));
+      await _update(await _api.updateMe(locale: locale));
     } on ApiException {
       // Tried again at the next start.
     }
@@ -92,30 +92,18 @@ class SessionNotifier extends AsyncNotifier<Account?> {
   );
 
   Future<void> rename(String fullName) async =>
-      _update(await _guard(() => _api.updateMe(fullName: fullName)));
+      _update(await _api.updateMe(fullName: fullName));
 
   Future<void> changePassword({
     required String current,
     required String password,
-  }) => _guard(() => _api.changePassword(current: current, password: password));
+  }) => _api.changePassword(current: current, password: password);
 
   /// Leaves this device at once. The server is told if it can be reached.
   Future<void> logout() async {
     final told = _api.logout().then<void>((_) {}, onError: (_) {});
     await _close();
     await told;
-  }
-
-  Future<T> _guard<T>(Future<T> Function() request) async {
-    final token = _api.token;
-    try {
-      return await request();
-    } on ApiException catch (error) {
-      if (error.code == ApiException.unauthenticated && _api.token == token) {
-        await _close();
-      }
-      rethrow;
-    }
   }
 
   Future<void> _open(Session session) async {

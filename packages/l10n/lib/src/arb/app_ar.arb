@@ -101,5 +101,184 @@
   "errorBadCode": "الرمز غير صحيح أو انتهت صلاحيته",
   "errorRateLimited": "محاولات كثيرة. انتظر ربع ساعة ثم جرّب.",
   "errorSignedOut": "انتهت جلستك. سجّل دخولك من جديد.",
-  "adminSignInBody": "هذه الصفحة لمدير المحطة فقط"
+  "adminSignInBody": "هذه الصفحة لمدير المحطة فقط",
+  "tabHome": "الرئيسية",
+  "tabOrders": "حجوزاتي",
+  "tabShop": "المتجر",
+  "tabLoyalty": "الولاء",
+  "signInFirst": "سجّل دخولك حتى نكمل",
+  "signInFirstBody": "تحتاج حساباً للحجز والطلب ومتابعة غسلاتك.",
+  "bookWash": "احجز غسلة",
+  "next": "التالي",
+  "confirm": "تأكيد",
+  "remove": "حذف",
+  "showMore": "عرض المزيد",
+  "total": "المجموع",
+  "subtotal": "السعر الأساسي",
+  "discount": "الخصم",
+  "freeWash": "غسلة مجانية",
+  "payAtStation": "الدفع نقداً في المحطة",
+  "myCars": "سياراتي",
+  "addCar": "إضافة سيارة",
+  "editCar": "تعديل السيارة",
+  "noCars": "ما عندك سيارات بعد",
+  "carMake": "الشركة (مثل تويوتا)",
+  "carModel": "الموديل (مثل كورولا)",
+  "carYear": "سنة الصنع",
+  "carColor": "اللون",
+  "carPlate": "رقم اللوحة",
+  "carSize": "حجم السيارة",
+  "removeCarAsk": "تحذف هذه السيارة؟ سجل غسلاتها يبقى.",
+  "claimOpened": "هذه اللوحة مسجّلة باسم زبون آخر. وصل طلبك للمدير، وراح يتأكد منها.",
+  "claimWaiting": "لوحة {plate} بانتظار تأكيد المدير",
+  "@claimWaiting": {
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseCar": "أي سيارة نغسل؟",
+  "chooseServices": "شنو تحب نسوي؟",
+  "chooseTime": "اختر الموعد",
+  "noTimes": "ما بقى موعد متاح لهذه الخدمات. جرّب خدمات أقل أو ارجع بعدين.",
+  "addProducts": "تضيف منتجات؟",
+  "addPhotos": "صور السيارة (اختياري)",
+  "addPhoto": "إضافة صورة",
+  "removePhoto": "حذف الصورة",
+  "useFreeWash": "استعمل غسلتي المجانية",
+  "confirmBooking": "تأكيد الحجز",
+  "booked": "تم الحجز!",
+  "bookingNumber": "حجز رقم {number}",
+  "@bookingNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "orderNumber": "طلب رقم {number}",
+  "@orderNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "walkInNumber": "دور رقم {number}",
+  "@walkInNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "noOrders": "ما عندك حجوزات بعد",
+  "noOrdersBody": "أول غسلة تنتظرك!",
+  "statusWaiting": "بانتظار الغسيل",
+  "statusWashing": "قيد الغسيل",
+  "statusCompleted": "اكتمل الغسيل",
+  "statusCancelled": "ملغي",
+  "statusHeld": "جاهز للاستلام من المحطة",
+  "statusCollected": "تم الاستلام والدفع",
+  "noShowBody": "فات موعدك أكثر من مرة وما وصلت، فانلغى الحجز.",
+  "movedLate": "تأخرت عن موعدك، فانتقل دورك إلى نهاية الطابور. الوقت الجديد أدناه.",
+  "timeShifted": "تغيّر وقتك المتوقع. موعدك الأصلي {time}.",
+  "@timeShifted": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "yourTurnNext": "دورك هو التالي!",
+  "carsAhead": "قبلك {count} في الطابور",
+  "@carsAhead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cancelBooking": "إلغاء الحجز",
+  "cancelOrder": "إلغاء الطلب",
+  "cancelAsk": "متأكد من الإلغاء؟",
+  "keepIt": "لا، خليه",
+  "holdNote": "نحتفظ بطلبك 3 أيام، والاستلام من المحطة فقط.",
+  "rateWash": "شلون كانت الغسلة؟",
+  "starsCount": "{count} من 5 نجوم",
+  "@starsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewComment": "تعليق (اختياري)",
+  "sendReview": "إرسال التقييم",
+  "yourReview": "تقييمك",
+  "invoice": "فاتورة",
+  "invoiceNumber": "فاتورة رقم {number}",
+  "@invoiceNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "paidCash": "مدفوعة نقداً",
+  "shareWhatsApp": "مشاركة عبر واتساب",
+  "cannotOpen": "تعذّر فتح واتساب",
+  "shopEmpty": "المتجر فارغ حالياً",
+  "inStock": "المتوفر: {count}",
+  "@inStock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "soldOut": "نفد",
+  "addOne": "زيادة",
+  "removeOne": "إنقاص",
+  "reviewOrder": "مراجعة الطلب",
+  "confirmOrder": "تأكيد الطلب",
+  "loyaltyTitle": "كل 9 غسلات، العاشرة علينا",
+  "stampsLeft": "باقي {count} للغسلة المجانية",
+  "@stampsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "freeReady": "عندك غسلة مجانية! استعملها عند الحجز.",
+  "stampsProgress": "{count} من 9 غسلات",
+  "@stampsProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "myQr": "رمزك في المحطة",
+  "myQrBody": "اعرضه للموظف حتى نلقى حسابك بسرعة.",
+  "washHistory": "سجل الغسلات",
+  "noHistory": "تظهر غسلاتك هنا بعد اكتمالها ودفعها.",
+  "entryCorrection": "تصحيح من المحطة",
+  "entryRedeem": "استعملت غسلة مجانية",
+  "errorPlate": "اكتب رقم اللوحة كاملاً، مع الأرقام",
+  "errorYear": "سنة الصنع غير صحيحة",
+  "errorRequired": "هذا الحقل مطلوب",
+  "errorPlateYours": "هذه السيارة مضافة عندك",
+  "errorPlateTaken": "هذه اللوحة مسجّلة باسم زبون آخر",
+  "errorVehicleBusy": "السيارة عندها حجز قائم. عدّلها بعد ما يكتمل أو يُلغى.",
+  "errorTooMany": "وصلت الحد المسموح. أكمل أو ألغِ واحداً أولاً.",
+  "errorSlotTaken": "هذا الموعد انحجز قبل لحظات. اختر غيره.",
+  "errorPriceChanged": "تغيّر السعر. راجع المجموع الجديد ثم أكّد.",
+  "errorServiceUnavailable": "إحدى الخدمات غير متاحة لهذه السيارة حالياً",
+  "errorOutOfStock": "الكمية المطلوبة ما عادت متوفرة",
+  "errorNoFreeWash": "ما عندك غسلة مجانية متاحة لهذا الحجز",
+  "errorTooLateToCancel": "ما يمكن الإلغاء بعد بدء الغسيل",
+  "errorPhoto": "تعذّر استعمال هذه الصورة. جرّب صورة ثانية."
 }

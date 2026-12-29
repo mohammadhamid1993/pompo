@@ -44,4 +44,11 @@ mixin Submitting<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     ),
     _ => null,
   };
+
+  /// Whatever went wrong, for a page without an input for each field.
+  String? anyProblem(String Function(String code, {String? field}) describe) =>
+      switch (_failure) {
+        final failure? => describe(failure.code, field: failure.field),
+        _ => null,
+      };
 }

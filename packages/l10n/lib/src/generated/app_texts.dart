@@ -563,6 +563,618 @@ abstract class AppTexts {
   /// In ar, this message translates to:
   /// **'هذه الصفحة لمدير المحطة فقط'**
   String get adminSignInBody;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرئيسية'**
+  String get tabHome;
+
+  /// No description provided for @tabOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجوزاتي'**
+  String get tabOrders;
+
+  /// No description provided for @tabShop.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتجر'**
+  String get tabShop;
+
+  /// No description provided for @tabLoyalty.
+  ///
+  /// In ar, this message translates to:
+  /// **'الولاء'**
+  String get tabLoyalty;
+
+  /// No description provided for @signInFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك حتى نكمل'**
+  String get signInFirst;
+
+  /// No description provided for @signInFirstBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحتاج حساباً للحجز والطلب ومتابعة غسلاتك.'**
+  String get signInFirstBody;
+
+  /// No description provided for @bookWash.
+  ///
+  /// In ar, this message translates to:
+  /// **'احجز غسلة'**
+  String get bookWash;
+
+  /// No description provided for @next.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get next;
+
+  /// No description provided for @confirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد'**
+  String get confirm;
+
+  /// No description provided for @remove.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get remove;
+
+  /// No description provided for @showMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض المزيد'**
+  String get showMore;
+
+  /// No description provided for @total.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموع'**
+  String get total;
+
+  /// No description provided for @subtotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر الأساسي'**
+  String get subtotal;
+
+  /// No description provided for @discount.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصم'**
+  String get discount;
+
+  /// No description provided for @freeWash.
+  ///
+  /// In ar, this message translates to:
+  /// **'غسلة مجانية'**
+  String get freeWash;
+
+  /// No description provided for @payAtStation.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفع نقداً في المحطة'**
+  String get payAtStation;
+
+  /// No description provided for @myCars.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياراتي'**
+  String get myCars;
+
+  /// No description provided for @addCar.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة سيارة'**
+  String get addCar;
+
+  /// No description provided for @editCar.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل السيارة'**
+  String get editCar;
+
+  /// No description provided for @noCars.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما عندك سيارات بعد'**
+  String get noCars;
+
+  /// No description provided for @carMake.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشركة (مثل تويوتا)'**
+  String get carMake;
+
+  /// No description provided for @carModel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموديل (مثل كورولا)'**
+  String get carModel;
+
+  /// No description provided for @carYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنة الصنع'**
+  String get carYear;
+
+  /// No description provided for @carColor.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللون'**
+  String get carColor;
+
+  /// No description provided for @carPlate.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم اللوحة'**
+  String get carPlate;
+
+  /// No description provided for @carSize.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجم السيارة'**
+  String get carSize;
+
+  /// No description provided for @removeCarAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحذف هذه السيارة؟ سجل غسلاتها يبقى.'**
+  String get removeCarAsk;
+
+  /// No description provided for @claimOpened.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه اللوحة مسجّلة باسم زبون آخر. وصل طلبك للمدير، وراح يتأكد منها.'**
+  String get claimOpened;
+
+  /// No description provided for @claimWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة {plate} بانتظار تأكيد المدير'**
+  String claimWaiting(String plate);
+
+  /// No description provided for @chooseCar.
+  ///
+  /// In ar, this message translates to:
+  /// **'أي سيارة نغسل؟'**
+  String get chooseCar;
+
+  /// No description provided for @chooseServices.
+  ///
+  /// In ar, this message translates to:
+  /// **'شنو تحب نسوي؟'**
+  String get chooseServices;
+
+  /// No description provided for @chooseTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الموعد'**
+  String get chooseTime;
+
+  /// No description provided for @noTimes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما بقى موعد متاح لهذه الخدمات. جرّب خدمات أقل أو ارجع بعدين.'**
+  String get noTimes;
+
+  /// No description provided for @addProducts.
+  ///
+  /// In ar, this message translates to:
+  /// **'تضيف منتجات؟'**
+  String get addProducts;
+
+  /// No description provided for @addPhotos.
+  ///
+  /// In ar, this message translates to:
+  /// **'صور السيارة (اختياري)'**
+  String get addPhotos;
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة صورة'**
+  String get addPhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الصورة'**
+  String get removePhoto;
+
+  /// No description provided for @useFreeWash.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعمل غسلتي المجانية'**
+  String get useFreeWash;
+
+  /// No description provided for @confirmBooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الحجز'**
+  String get confirmBooking;
+
+  /// No description provided for @booked.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحجز!'**
+  String get booked;
+
+  /// No description provided for @bookingNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجز رقم {number}'**
+  String bookingNumber(int number);
+
+  /// No description provided for @orderNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب رقم {number}'**
+  String orderNumber(int number);
+
+  /// No description provided for @walkInNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'دور رقم {number}'**
+  String walkInNumber(int number);
+
+  /// No description provided for @noOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما عندك حجوزات بعد'**
+  String get noOrders;
+
+  /// No description provided for @noOrdersBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'أول غسلة تنتظرك!'**
+  String get noOrdersBody;
+
+  /// No description provided for @statusWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الغسيل'**
+  String get statusWaiting;
+
+  /// No description provided for @statusWashing.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد الغسيل'**
+  String get statusWashing;
+
+  /// No description provided for @statusCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتمل الغسيل'**
+  String get statusCompleted;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغي'**
+  String get statusCancelled;
+
+  /// No description provided for @statusHeld.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز للاستلام من المحطة'**
+  String get statusHeld;
+
+  /// No description provided for @statusCollected.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الاستلام والدفع'**
+  String get statusCollected;
+
+  /// No description provided for @noShowBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'فات موعدك أكثر من مرة وما وصلت، فانلغى الحجز.'**
+  String get noShowBody;
+
+  /// No description provided for @movedLate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأخرت عن موعدك، فانتقل دورك إلى نهاية الطابور. الوقت الجديد أدناه.'**
+  String get movedLate;
+
+  /// No description provided for @timeShifted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّر وقتك المتوقع. موعدك الأصلي {time}.'**
+  String timeShifted(String time);
+
+  /// No description provided for @yourTurnNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'دورك هو التالي!'**
+  String get yourTurnNext;
+
+  /// No description provided for @carsAhead.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبلك {count} في الطابور'**
+  String carsAhead(int count);
+
+  /// No description provided for @cancelBooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الحجز'**
+  String get cancelBooking;
+
+  /// No description provided for @cancelOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الطلب'**
+  String get cancelOrder;
+
+  /// No description provided for @cancelAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'متأكد من الإلغاء؟'**
+  String get cancelAsk;
+
+  /// No description provided for @keepIt.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا، خليه'**
+  String get keepIt;
+
+  /// No description provided for @holdNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحتفظ بطلبك 3 أيام، والاستلام من المحطة فقط.'**
+  String get holdNote;
+
+  /// No description provided for @rateWash.
+  ///
+  /// In ar, this message translates to:
+  /// **'شلون كانت الغسلة؟'**
+  String get rateWash;
+
+  /// No description provided for @starsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} من 5 نجوم'**
+  String starsCount(int count);
+
+  /// No description provided for @reviewComment.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعليق (اختياري)'**
+  String get reviewComment;
+
+  /// No description provided for @sendReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال التقييم'**
+  String get sendReview;
+
+  /// No description provided for @yourReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييمك'**
+  String get yourReview;
+
+  /// No description provided for @invoice.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتورة'**
+  String get invoice;
+
+  /// No description provided for @invoiceNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتورة رقم {number}'**
+  String invoiceNumber(int number);
+
+  /// No description provided for @paidCash.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدفوعة نقداً'**
+  String get paidCash;
+
+  /// No description provided for @shareWhatsApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة عبر واتساب'**
+  String get shareWhatsApp;
+
+  /// No description provided for @cannotOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر فتح واتساب'**
+  String get cannotOpen;
+
+  /// No description provided for @shopEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتجر فارغ حالياً'**
+  String get shopEmpty;
+
+  /// No description provided for @inStock.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتوفر: {count}'**
+  String inStock(int count);
+
+  /// No description provided for @soldOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'نفد'**
+  String get soldOut;
+
+  /// No description provided for @addOne.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيادة'**
+  String get addOne;
+
+  /// No description provided for @removeOne.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنقاص'**
+  String get removeOne;
+
+  /// No description provided for @reviewOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة الطلب'**
+  String get reviewOrder;
+
+  /// No description provided for @confirmOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الطلب'**
+  String get confirmOrder;
+
+  /// No description provided for @loyaltyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل 9 غسلات، العاشرة علينا'**
+  String get loyaltyTitle;
+
+  /// No description provided for @stampsLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'باقي {count} للغسلة المجانية'**
+  String stampsLeft(int count);
+
+  /// No description provided for @freeReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'عندك غسلة مجانية! استعملها عند الحجز.'**
+  String get freeReady;
+
+  /// No description provided for @stampsProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} من 9 غسلات'**
+  String stampsProgress(int count);
+
+  /// No description provided for @myQr.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمزك في المحطة'**
+  String get myQr;
+
+  /// No description provided for @myQrBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعرضه للموظف حتى نلقى حسابك بسرعة.'**
+  String get myQrBody;
+
+  /// No description provided for @washHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الغسلات'**
+  String get washHistory;
+
+  /// No description provided for @noHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر غسلاتك هنا بعد اكتمالها ودفعها.'**
+  String get noHistory;
+
+  /// No description provided for @entryCorrection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصحيح من المحطة'**
+  String get entryCorrection;
+
+  /// No description provided for @entryRedeem.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعملت غسلة مجانية'**
+  String get entryRedeem;
+
+  /// No description provided for @errorPlate.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رقم اللوحة كاملاً، مع الأرقام'**
+  String get errorPlate;
+
+  /// No description provided for @errorYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنة الصنع غير صحيحة'**
+  String get errorYear;
+
+  /// No description provided for @errorRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get errorRequired;
+
+  /// No description provided for @errorPlateYours.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه السيارة مضافة عندك'**
+  String get errorPlateYours;
+
+  /// No description provided for @errorPlateTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه اللوحة مسجّلة باسم زبون آخر'**
+  String get errorPlateTaken;
+
+  /// No description provided for @errorVehicleBusy.
+  ///
+  /// In ar, this message translates to:
+  /// **'السيارة عندها حجز قائم. عدّلها بعد ما يكتمل أو يُلغى.'**
+  String get errorVehicleBusy;
+
+  /// No description provided for @errorTooMany.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت الحد المسموح. أكمل أو ألغِ واحداً أولاً.'**
+  String get errorTooMany;
+
+  /// No description provided for @errorSlotTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الموعد انحجز قبل لحظات. اختر غيره.'**
+  String get errorSlotTaken;
+
+  /// No description provided for @errorPriceChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّر السعر. راجع المجموع الجديد ثم أكّد.'**
+  String get errorPriceChanged;
+
+  /// No description provided for @errorServiceUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'إحدى الخدمات غير متاحة لهذه السيارة حالياً'**
+  String get errorServiceUnavailable;
+
+  /// No description provided for @errorOutOfStock.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية المطلوبة ما عادت متوفرة'**
+  String get errorOutOfStock;
+
+  /// No description provided for @errorNoFreeWash.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما عندك غسلة مجانية متاحة لهذا الحجز'**
+  String get errorNoFreeWash;
+
+  /// No description provided for @errorTooLateToCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يمكن الإلغاء بعد بدء الغسيل'**
+  String get errorTooLateToCancel;
+
+  /// No description provided for @errorPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر استعمال هذه الصورة. جرّب صورة ثانية.'**
+  String get errorPhoto;
 }
 
 class _AppTextsDelegate extends LocalizationsDelegate<AppTexts> {

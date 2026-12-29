@@ -155,16 +155,17 @@ class BomboRoundButton extends StatelessWidget {
   );
 }
 
-/// The top of a page that was opened from another: back, Bombo and a title.
+/// The top of a page: Bombo and a title, and a way back unless it is a tab.
 class BomboPageHeader extends StatelessWidget {
   const BomboPageHeader({
     super.key,
     required this.mood,
     required this.title,
-    required this.backLabel,
+    this.backLabel,
   });
   final BomboMood mood;
-  final String title, backLabel;
+  final String title;
+  final String? backLabel;
   @override
   Widget build(BuildContext context) => PoolHeader(
     bubbles: const [(.88, .3, 22), (.8, .62, 10), (.12, .66, 16)],
@@ -172,18 +173,21 @@ class BomboPageHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 44),
       child: Column(
         children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: BomboRoundButton(
-              // "back" is drawn for right to left, "fwd" is its mirror image.
-              icon: Directionality.of(context) == TextDirection.rtl
-                  ? 'back'
-                  : 'fwd',
-              tooltip: backLabel,
-              onPressed: () => Navigator.of(context).pop(),
+          if (backLabel case final label?)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: BomboRoundButton(
+                // "back" is drawn for right to left, "fwd" is its mirror image.
+                icon: Directionality.of(context) == TextDirection.rtl
+                    ? 'back'
+                    : 'fwd',
+                tooltip: label,
+                onPressed: () => Navigator.of(context).maybePop(),
+              ),
             ),
-          ),
           Bombo(mood, size: 130),
+          // Full width, so the water reaches both sides without a back button.
+          const SizedBox(width: double.infinity),
           Text(
             title,
             style: BomboText.h1.copyWith(color: Colors.white),
@@ -192,6 +196,47 @@ class BomboPageHeader extends StatelessWidget {
         ],
       ),
     ),
+  );
+}
+
+/// Minus, a number, plus.
+class BomboStepper extends StatelessWidget {
+  const BomboStepper({
+    super.key,
+    required this.value,
+    required this.max,
+    required this.onChanged,
+    required this.addLabel,
+    required this.removeLabel,
+  });
+  final int value, max;
+  final ValueChanged<int> onChanged;
+  final String addLabel, removeLabel;
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      IconButton(
+        onPressed: value > 0 ? () => onChanged(value - 1) : null,
+        tooltip: removeLabel,
+        icon: BomboIcon(
+          'minus',
+          color: value > 0 ? BomboColors.deep : BomboColors.line,
+        ),
+      ),
+      ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 24),
+        child: Text('$value', style: BomboText.h3, textAlign: TextAlign.center),
+      ),
+      IconButton(
+        onPressed: value < max ? () => onChanged(value + 1) : null,
+        tooltip: addLabel,
+        icon: BomboIcon(
+          'plus',
+          color: value < max ? BomboColors.deep : BomboColors.line,
+        ),
+      ),
+    ],
   );
 }
 
