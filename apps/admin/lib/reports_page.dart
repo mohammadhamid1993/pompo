@@ -74,7 +74,7 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
           value: _span,
           onChanged: _choose,
         ),
-        Text(from == to ? from : '$from ← $to', style: BomboText.h3),
+        Text(from == to ? from : '$from – $to', style: BomboText.h3),
         AsyncBody(
           ref.watch(reportProvider(query)),
           onRetry: () => ref.invalidate(reportProvider(query)),

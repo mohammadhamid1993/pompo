@@ -95,16 +95,21 @@ class WashSummary extends StatelessWidget {
             Text(titleOf(order, texts), style: BomboText.h3),
             Tag(
               lookOf(order, texts).$2,
-              good: order.status == OrderStatus.paid,
               warns: order.status == OrderStatus.cancelled,
             ),
+            // Products alone are paid when handed over, and say so already.
+            if (wash != null && order.status == OrderStatus.paid)
+              Tag(texts.paidOrders, good: true),
+            if (order.status == OrderStatus.open &&
+                wash?.status == WashStatus.completed)
+              Tag(texts.dueOrders, warns: true),
             if (wash?.arrivedAt case final arrived? when wash!.isLive)
               Tag(texts.arrivedAt(clockOf(arrived)), good: true),
           ],
         ),
         Text('${texts.dayOf(at)} · ${clockOf(at)}', style: BomboText.h3),
         Text(order.customer?.fullName ?? texts.noName),
-        if (wash != null) Text('${wash.make} ${wash.model} · ${wash.plate}'),
+        if (wash != null) Text(carText(wash.make, wash.model, wash.plate)),
         Text(
           order.bill.lines
               .map(

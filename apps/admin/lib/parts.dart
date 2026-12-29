@@ -96,7 +96,11 @@ class ActionButton extends StatelessWidget {
         backgroundColor: background,
         foregroundColor: foreground,
         disabledForegroundColor: BomboColors.inkSoft,
-        side: BorderSide(color: color, width: 1.5),
+        disabledBackgroundColor: BomboColors.foam,
+        side: BorderSide(
+          color: onPressed == null ? BomboColors.line : color,
+          width: 1.5,
+        ),
         minimumSize: const Size(48, 48),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),

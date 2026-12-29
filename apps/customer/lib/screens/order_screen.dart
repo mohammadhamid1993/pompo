@@ -155,7 +155,7 @@ class _Status extends StatelessWidget {
         children: [
           Text(lookOf(order, texts).$2, style: BomboText.h2),
           if (wash != null) ...[
-            Text('${wash.make} ${wash.model} · ${wash.plate}'),
+            Text(carText(wash.make, wash.model, wash.plate)),
             Text(
               '${texts.dayOf(wash.start)} · ${clockOf(wash.start)}',
               style: BomboText.h3,

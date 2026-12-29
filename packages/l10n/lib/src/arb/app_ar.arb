@@ -22,8 +22,6 @@
   "retry": "جرّب مرة ثانية",
   "loading": "جارٍ التحميل",
   "adminTitle": "إدارة بومبو",
-  "adminOverview": "حالة المحطة",
-  "apiConnected": "الخدمة متصلة",
   "refresh": "تحديث",
   "service": "الخدمة",
   "price": "{amount} د.ع",
@@ -38,17 +36,6 @@
   "@minutes": {
     "placeholders": {
       "count": {
-        "type": "int"
-      }
-    }
-  },
-  "pricedCount": "{done} من {total} سعراً مُدخلاً",
-  "@pricedCount": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
         "type": "int"
       }
     }
@@ -342,7 +329,7 @@
   "thisMonth": "هذا الشهر",
   "customRange": "مدة أخرى",
   "sales": "المبيعات",
-  "washesDone": "{count} غسلة",
+  "washesDone": "الغسلات: {count}",
   "@washesDone": {
     "placeholders": {
       "count": {
@@ -407,7 +394,7 @@
   "correctStamps": "تصحيح عدد الغسلات",
   "stampsToAdd": "كم غسلة؟ (مثلاً 2 أو -1)",
   "reason": "السبب",
-  "stampsNow": "{count} غسلات محسوبة",
+  "stampsNow": "الغسلات المحسوبة: {count}",
   "@stampsNow": {
     "placeholders": {
       "count": {
@@ -473,7 +460,7 @@
   "appliesServices": "الخدمات",
   "appliesProducts": "المنتجات",
   "appliesSelected": "أختار بنفسي",
-  "usedTimes": "استُعمل {count} مرة",
+  "usedTimes": "مرات الاستعمال: {count}",
   "@usedTimes": {
     "placeholders": {
       "count": {
@@ -602,9 +589,9 @@
   "outsideHoursTitle": "حجوزات خارج أوقات العمل",
   "outsideHoursNote": "هذه الحجوزات لم تُلغَ. اتصل بأصحابها أو ألغها بنفسك.",
   "saved": "تم الحفظ",
-  "unsaved": "توجد تغييرات لم تُحفظ",
   "leaveAsk": "الخروج بدون حفظ التغييرات؟",
   "leave": "خروج",
   "add": "إضافة",
-  "edit": "تعديل"
+  "edit": "تعديل",
+  "customerCars": "السيارات"
 }

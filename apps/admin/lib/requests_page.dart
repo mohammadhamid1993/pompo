@@ -162,7 +162,7 @@ class _ClaimCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 8,
         children: [
-          Text('${claimed['plate']}', style: BomboText.h2),
+          Text(plateText('${claimed['plate']}'), style: BomboText.h2),
           person(
             texts.claimWants('${claimant['fullName']}'),
             claimant,

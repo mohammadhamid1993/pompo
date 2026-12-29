@@ -59,6 +59,10 @@ ThemeData bomboTheme() {
   );
   return ThemeData(
     colorScheme: scheme,
+    // For the styles not named below, such as tab labels. Without it they ask
+    // Google for an Arabic font.
+    fontFamily: 'Vazirmatn',
+    package: BomboText._package,
     scaffoldBackgroundColor: BomboColors.foam,
     textTheme: TextTheme(
       headlineMedium: BomboText.h1,

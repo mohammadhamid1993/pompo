@@ -487,7 +487,7 @@ void main() {
 *BOMBO — Invoice no. 77*
 2027-01-02 11:00
 Sara Ali
-Kia Rio · 12 A 345
+Kia Rio · \u206812 A 345\u2069
 
 • full: 25,000 IQD
 • wax × 2: 10,000 IQD

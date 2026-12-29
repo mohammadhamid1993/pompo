@@ -3,6 +3,13 @@ import 'catalog.dart';
 typedef Json = Map<String, dynamic>;
 List<Json> _list(Object? value) => (value as List<dynamic>).cast<Json>();
 
+/// A plate as it is written, whatever the direction of the text around it.
+String plateText(String plate) => '\u2068$plate\u2069';
+
+/// Kia Rio · 12 A 345
+String carText(String make, String model, String plate) =>
+    '$make $model · ${plateText(plate)}';
+
 class Vehicle {
   const Vehicle({
     required this.id,
@@ -208,7 +215,11 @@ class Invoice {
       customerPhone: customer?['phone'] as String?,
       vehicle: vehicle == null
           ? null
-          : '${vehicle['make']} ${vehicle['model']} · ${vehicle['plate']}',
+          : carText(
+              vehicle['make'] as String,
+              vehicle['model'] as String,
+              vehicle['plate'] as String,
+            ),
     );
   }
   final int number, paidAt;
@@ -316,7 +327,11 @@ class LoyaltyEntry {
     at: json['at'] as int,
     vehicle: json['make'] == null
         ? null
-        : '${json['make']} ${json['model']} · ${json['plate']}',
+        : carText(
+            json['make'] as String,
+            json['model'] as String,
+            json['plate'] as String,
+          ),
     services: _list(json['services']).map(Text3.fromJson).toList(),
   );
 

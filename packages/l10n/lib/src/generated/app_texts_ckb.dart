@@ -78,12 +78,6 @@ class AppTextsCkb extends AppTexts {
   String get adminTitle => 'بەڕێوەبردنی بۆمبۆ';
 
   @override
-  String get adminOverview => 'دۆخی وێستگە';
-
-  @override
-  String get apiConnected => 'خزمەتگوزاری پەیوەستە';
-
-  @override
   String get refresh => 'نوێکردنەوە';
 
   @override
@@ -97,11 +91,6 @@ class AppTextsCkb extends AppTexts {
   @override
   String minutes(int count) {
     return '$count خولەک';
-  }
-
-  @override
-  String pricedCount(int done, int total) {
-    return '$done لە $total نرخ داخڵ کراوە';
   }
 
   @override
@@ -725,7 +714,7 @@ class AppTextsCkb extends AppTexts {
 
   @override
   String washesDone(int count) {
-    return '$count شوشتن';
+    return 'شوشتن: $count';
   }
 
   @override
@@ -865,7 +854,7 @@ class AppTextsCkb extends AppTexts {
 
   @override
   String stampsNow(int count) {
-    return '$count شوشتن هەژمارکراوە';
+    return 'شوشتنی هەژمارکراو: $count';
   }
 
   @override
@@ -1045,7 +1034,7 @@ class AppTextsCkb extends AppTexts {
 
   @override
   String usedTimes(int count) {
-    return '$count جار بەکارهاتووە';
+    return 'جاری بەکارهێنان: $count';
   }
 
   @override
@@ -1264,9 +1253,6 @@ class AppTextsCkb extends AppTexts {
   String get saved => 'پاشەکەوت کرا';
 
   @override
-  String get unsaved => 'گۆڕانکاری پاشەکەوت نەکراو هەیە';
-
-  @override
   String get leaveAsk => 'بەبێ پاشەکەوتکردن بڕۆیت؟';
 
   @override
@@ -1277,4 +1263,7 @@ class AppTextsCkb extends AppTexts {
 
   @override
   String get edit => 'دەستکاری';
+
+  @override
+  String get customerCars => 'ئۆتۆمبێلەکان';
 }

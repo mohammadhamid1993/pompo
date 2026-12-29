@@ -20,7 +20,7 @@ class VehicleTile extends StatelessWidget {
           children: [
             Text('${vehicle.make} ${vehicle.model}', style: BomboText.h3),
             Text(
-              '${vehicle.plate} · ${vehicle.color} · ${vehicle.year}',
+              '${plateText(vehicle.plate)} · ${vehicle.color} · ${vehicle.year}',
               style: BomboText.small.copyWith(color: BomboColors.inkSoft),
             ),
           ],

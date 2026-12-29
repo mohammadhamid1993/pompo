@@ -231,7 +231,7 @@ class _StationFormState extends ConsumerState<_StationForm> {
                   children: [
                     Expanded(
                       child: Text(
-                        {closure['firstDay'], closure['lastDay']}.join(' ← '),
+                        {closure['firstDay'], closure['lastDay']}.join(' – '),
                         style: BomboText.h3,
                       ),
                     ),

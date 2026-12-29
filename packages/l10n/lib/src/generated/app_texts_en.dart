@@ -78,12 +78,6 @@ class AppTextsEn extends AppTexts {
   String get adminTitle => 'BOMBO management';
 
   @override
-  String get adminOverview => 'Station status';
-
-  @override
-  String get apiConnected => 'Service connected';
-
-  @override
   String get refresh => 'Refresh';
 
   @override
@@ -97,11 +91,6 @@ class AppTextsEn extends AppTexts {
   @override
   String minutes(int count) {
     return '$count min';
-  }
-
-  @override
-  String pricedCount(int done, int total) {
-    return '$done of $total prices entered';
   }
 
   @override
@@ -725,7 +714,7 @@ class AppTextsEn extends AppTexts {
 
   @override
   String washesDone(int count) {
-    return '$count washes';
+    return 'Washes: $count';
   }
 
   @override
@@ -865,7 +854,7 @@ class AppTextsEn extends AppTexts {
 
   @override
   String stampsNow(int count) {
-    return '$count washes counted';
+    return 'Washes counted: $count';
   }
 
   @override
@@ -1045,7 +1034,7 @@ class AppTextsEn extends AppTexts {
 
   @override
   String usedTimes(int count) {
-    return 'Used $count times';
+    return 'Times used: $count';
   }
 
   @override
@@ -1264,9 +1253,6 @@ class AppTextsEn extends AppTexts {
   String get saved => 'Saved';
 
   @override
-  String get unsaved => 'There are unsaved changes';
-
-  @override
   String get leaveAsk => 'Leave without saving?';
 
   @override
@@ -1277,4 +1263,7 @@ class AppTextsEn extends AppTexts {
 
   @override
   String get edit => 'Edit';
+
+  @override
+  String get customerCars => 'Cars';
 }

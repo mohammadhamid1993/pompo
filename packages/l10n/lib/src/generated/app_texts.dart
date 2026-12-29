@@ -228,18 +228,6 @@ abstract class AppTexts {
   /// **'إدارة بومبو'**
   String get adminTitle;
 
-  /// No description provided for @adminOverview.
-  ///
-  /// In ar, this message translates to:
-  /// **'حالة المحطة'**
-  String get adminOverview;
-
-  /// No description provided for @apiConnected.
-  ///
-  /// In ar, this message translates to:
-  /// **'الخدمة متصلة'**
-  String get apiConnected;
-
   /// No description provided for @refresh.
   ///
   /// In ar, this message translates to:
@@ -263,12 +251,6 @@ abstract class AppTexts {
   /// In ar, this message translates to:
   /// **'{count} دقيقة'**
   String minutes(int count);
-
-  /// No description provided for @pricedCount.
-  ///
-  /// In ar, this message translates to:
-  /// **'{done} من {total} سعراً مُدخلاً'**
-  String pricedCount(int done, int total);
 
   /// No description provided for @day0.
   ///
@@ -1419,7 +1401,7 @@ abstract class AppTexts {
   /// No description provided for @washesDone.
   ///
   /// In ar, this message translates to:
-  /// **'{count} غسلة'**
+  /// **'الغسلات: {count}'**
   String washesDone(int count);
 
   /// No description provided for @needsYou.
@@ -1683,7 +1665,7 @@ abstract class AppTexts {
   /// No description provided for @stampsNow.
   ///
   /// In ar, this message translates to:
-  /// **'{count} غسلات محسوبة'**
+  /// **'الغسلات المحسوبة: {count}'**
   String stampsNow(int count);
 
   /// No description provided for @recentOrders.
@@ -2037,7 +2019,7 @@ abstract class AppTexts {
   /// No description provided for @usedTimes.
   ///
   /// In ar, this message translates to:
-  /// **'استُعمل {count} مرة'**
+  /// **'مرات الاستعمال: {count}'**
   String usedTimes(int count);
 
   /// No description provided for @active.
@@ -2436,12 +2418,6 @@ abstract class AppTexts {
   /// **'تم الحفظ'**
   String get saved;
 
-  /// No description provided for @unsaved.
-  ///
-  /// In ar, this message translates to:
-  /// **'توجد تغييرات لم تُحفظ'**
-  String get unsaved;
-
   /// No description provided for @leaveAsk.
   ///
   /// In ar, this message translates to:
@@ -2465,6 +2441,12 @@ abstract class AppTexts {
   /// In ar, this message translates to:
   /// **'تعديل'**
   String get edit;
+
+  /// No description provided for @customerCars.
+  ///
+  /// In ar, this message translates to:
+  /// **'السيارات'**
+  String get customerCars;
 }
 
 class _AppTextsDelegate extends LocalizationsDelegate<AppTexts> {

@@ -77,12 +77,6 @@ class AppTextsAr extends AppTexts {
   String get adminTitle => 'إدارة بومبو';
 
   @override
-  String get adminOverview => 'حالة المحطة';
-
-  @override
-  String get apiConnected => 'الخدمة متصلة';
-
-  @override
   String get refresh => 'تحديث';
 
   @override
@@ -96,11 +90,6 @@ class AppTextsAr extends AppTexts {
   @override
   String minutes(int count) {
     return '$count دقيقة';
-  }
-
-  @override
-  String pricedCount(int done, int total) {
-    return '$done من $total سعراً مُدخلاً';
   }
 
   @override
@@ -715,7 +704,7 @@ class AppTextsAr extends AppTexts {
 
   @override
   String washesDone(int count) {
-    return '$count غسلة';
+    return 'الغسلات: $count';
   }
 
   @override
@@ -854,7 +843,7 @@ class AppTextsAr extends AppTexts {
 
   @override
   String stampsNow(int count) {
-    return '$count غسلات محسوبة';
+    return 'الغسلات المحسوبة: $count';
   }
 
   @override
@@ -1034,7 +1023,7 @@ class AppTextsAr extends AppTexts {
 
   @override
   String usedTimes(int count) {
-    return 'استُعمل $count مرة';
+    return 'مرات الاستعمال: $count';
   }
 
   @override
@@ -1253,9 +1242,6 @@ class AppTextsAr extends AppTexts {
   String get saved => 'تم الحفظ';
 
   @override
-  String get unsaved => 'توجد تغييرات لم تُحفظ';
-
-  @override
   String get leaveAsk => 'الخروج بدون حفظ التغييرات؟';
 
   @override
@@ -1266,4 +1252,7 @@ class AppTextsAr extends AppTexts {
 
   @override
   String get edit => 'تعديل';
+
+  @override
+  String get customerCars => 'السيارات';
 }

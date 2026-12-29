@@ -102,7 +102,7 @@ class _CustomerFinderState extends ConsumerState<CustomerFinder>
                   textDirection: TextDirection.ltr,
                 ),
                 for (final car in customer.vehicles)
-                  Text('${car.make} ${car.model} · ${car.plate}', style: muted),
+                  Text(carText(car.make, car.model, car.plate), style: muted),
                 Text(texts.stampsNow(customer.stamps), style: muted),
               ],
             ),
@@ -253,7 +253,7 @@ class CustomerPage extends ConsumerWidget {
                   ),
                 ],
               ),
-              Text(texts.myCars, style: BomboText.h2),
+              Text(texts.customerCars, style: BomboText.h2),
               CardGrid(
                 children: [
                   for (final car in customer.vehicles)
@@ -276,7 +276,7 @@ class CustomerPage extends ConsumerWidget {
               Text(texts.tabLoyalty, style: BomboText.h2),
               _LoyaltyCard(customer),
               Text(texts.recentOrders, style: BomboText.h2),
-              if (customer.orders.isEmpty) Text(texts.noOrders),
+              if (customer.orders.isEmpty) Text(texts.nothingFound),
               CardGrid(
                 children: [
                   for (final order in customer.orders)
