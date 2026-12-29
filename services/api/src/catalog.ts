@@ -1,3 +1,4 @@
+import { readOffers } from "./promotions";
 import { INCLUDES } from "./sales";
 
 /** Names and descriptions go out in every language: the app switches language without a new request. */
@@ -13,16 +14,19 @@ export interface Catalog {
     includes: string[];
     /** Whether it earns a loyalty stamp and can be the free wash. */
     isWash: boolean;
+    imageIds: string[];
   }[];
+  /** Applied by themselves. Coupons are not here. */
+  offers: Awaited<ReturnType<typeof readOffers>>;
 }
 
 type Row = Record<string, string | number | null>;
-const text3 = (row: Row, field: string): Text3 => ({
+export const text3 = (row: Row, field: string): Text3 => ({
   ar: String(row[`${field}_ar`]), en: String(row[`${field}_en`]), ckb: String(row[`${field}_ckb`]),
 });
 
 export async function readCatalog(db: D1Database): Promise<Catalog> {
-  const [station, hours, classes, services, prices] = await db.batch<Row>([
+  const [[station, hours, classes, services, prices, pictures], offers] = await Promise.all([db.batch<Row>([
     db.prepare("SELECT bookings_paused FROM station WHERE id = 1"),
     db.prepare("SELECT weekday, opens_min, closes_min FROM working_hours WHERE is_open = 1 ORDER BY weekday"),
     db.prepare("SELECT code, name_ar, name_en, name_ckb FROM vehicle_classes ORDER BY position"),
@@ -30,7 +34,8 @@ export async function readCatalog(db: D1Database): Promise<Catalog> {
                 FROM services WHERE is_active = 1 ORDER BY position`),
     db.prepare(`SELECT p.service_id, p.class_code, p.price, p.duration_min FROM service_prices p
                 JOIN services s ON s.id = p.service_id WHERE s.is_active = 1`),
-  ]);
+    db.prepare("SELECT service_id, media_id FROM service_media ORDER BY position"),
+  ]), readOffers(db)]);
   return {
     station: {
       bookingsPaused: station!.results[0]?.bookings_paused === 1,
@@ -44,7 +49,9 @@ export async function readCatalog(db: D1Database): Promise<Catalog> {
       prices: Object.fromEntries(prices!.results.filter((p) => p.service_id === s.id)
         .map((p) => [String(p.class_code), { price: Number(p.price), durationMin: Number(p.duration_min) }])),
       includes: INCLUDES[String(s.id)] ?? [], isWash: s.is_wash === 1,
+      imageIds: pictures!.results.filter((p) => p.service_id === s.id).map((p) => String(p.media_id)),
     })),
+    offers,
   };
 }
 

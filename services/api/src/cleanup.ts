@@ -4,7 +4,7 @@ import { releaseHolds } from "./sales";
 
 const DAY = 86400;
 
-/** Runs nightly. Removes what has expired, and car photos that never became part of a booking. */
+/** Runs nightly. Removes what has expired, and pictures no booking, service or product uses. */
 export async function cleanUp({ DB, MEDIA }: Env): Promise<void> {
   const yesterday = now() - DAY;
   await DB.batch([
@@ -14,8 +14,10 @@ export async function cleanUp({ DB, MEDIA }: Env): Promise<void> {
   ]);
   await releaseHolds(DB);
   const { results } = await DB.prepare(`DELETE FROM media WHERE id IN (
-      SELECT m.id FROM media m WHERE m.purpose = 'wash_photo' AND m.created_at < ?
-        AND NOT EXISTS (SELECT 1 FROM wash_job_photos p WHERE p.media_id = m.id) LIMIT 500)
+      SELECT m.id FROM media m WHERE m.created_at < ?
+        AND NOT EXISTS (SELECT 1 FROM wash_job_photos p WHERE p.media_id = m.id)
+        AND NOT EXISTS (SELECT 1 FROM service_media s WHERE s.media_id = m.id)
+        AND NOT EXISTS (SELECT 1 FROM products p WHERE p.image_id = m.id) LIMIT 500)
     RETURNING r2_key`).bind(yesterday).all<{ r2_key: string }>();
   if (results.length) await MEDIA.delete(results.map((r) => r.r2_key));
 }

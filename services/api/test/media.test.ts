@@ -56,11 +56,12 @@ describe("pictures", () => {
     expect(await errorOf(await upload("wash_photo", JPEG, token))).toEqual([429, "RATE_LIMITED"]);
   });
 
-  it("cleans up abandoned car photos and dead sessions at night, and nothing else", async () => {
+  it("cleans up abandoned pictures and dead sessions at night, and nothing else", async () => {
     const [abandoned, recent, service] = [
       await idOf(await upload("wash_photo", JPEG, customer.token)), await idOf(await upload("wash_photo", JPEG, customer.token)),
       await idOf(await upload("service", JPEG, admin.token))];
     await env.DB.prepare("UPDATE media SET created_at = 1 WHERE id IN (?, ?)").bind(abandoned, service).run();
+    await env.DB.prepare("INSERT INTO service_media VALUES ('full', ?, 0)").bind(service).run();
     const gone = await register();
     await env.DB.prepare("UPDATE sessions SET expires_at = 1 WHERE user_id = ?").bind(gone.user.id).run();
     await cleanUp(env);

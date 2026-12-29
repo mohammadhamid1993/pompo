@@ -4,6 +4,7 @@ import { etag } from "hono/etag";
 import { secureHeaders } from "hono/secure-headers";
 import { admin } from "./admin";
 import { auth, me } from "./auth";
+import { sendCampaigns } from "./campaigns";
 import { readCatalog, readProducts } from "./catalog";
 import { cleanUp } from "./cleanup";
 import { customer } from "./customer";
@@ -57,6 +58,11 @@ app.onError((error, c) => {
 
 export default {
   fetch: app.fetch,
-  // Every minute the queue is brought up to date; once a night the clean-up runs.
-  scheduled: (event, env) => event.cron === "* * * * *" ? changeLane(env.DB) : cleanUp(env),
+  // Every minute the queue is brought up to date and due messages go out; once a night the clean-up runs.
+  scheduled: async (event, env) => {
+    if (event.cron !== "* * * * *") return cleanUp(env);
+    // One failing does not hold up the other.
+    const failed = (await Promise.allSettled([changeLane(env.DB), sendCampaigns(env.DB)])).find((r) => r.status === "rejected");
+    if (failed) throw failed.reason;
+  },
 } satisfies ExportedHandler<Env>;

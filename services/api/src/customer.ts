@@ -1,36 +1,48 @@
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import { requireUser } from "./auth";
 import { freeSlots, readStation } from "./calendar";
 import {
-  ApiError, limitBody, now, PAGE, readCursor, readFlag, readIds, readInput, readInt, readProducts, readText, type App, type Input,
+  ApiError, limitBody, now, PAGE, readCursor, readFlag, readIds, readInput, readInt, readOptional, readProducts, readText, type App, type Input,
 } from "./http";
 import { readLane } from "./lane";
-import { book, cancelOrder, FREE_AFTER, once, orderProducts, quote, readOrders } from "./sales";
+import { takeAttempt } from "./limits";
+import { readLoyalty } from "./loyalty";
+import { readCoupon } from "./promotions";
+import { book, cancelOrder, once, orderProducts, quote, readOrders } from "./sales";
 
-const readBasket = (input: Input) =>
-  ({ serviceIds: readIds(input, "serviceIds", 10), products: readProducts(input), freeWash: readFlag(input, "freeWash") });
+export const readBasket = (input: Input) =>
+  ({ serviceIds: readIds(input, "serviceIds", 10), products: readProducts(input), freeWash: readFlag(input, "freeWash"), coupon: readCoupon(input) });
+/** Every try of a coupon counts, right or wrong, so codes cannot be guessed. */
+const takeCoupon = async (db: D1Database, userId: string, coupon: string | null) => {
+  if (coupon) await takeAttempt(db, [{ key: `coupon:${userId}`, max: 60, seconds: 3600 }]);
+};
 
 export const customer = new Hono<App>();
 customer.use(limitBody(16 * 1024));
 
 /** Free times for these services on this size of car. Open to everyone: signing in comes with booking. */
-customer.get("/slots", async (c) => {
+export async function readSlots(c: Context<App>, byManager = false) {
   const serviceIds = readIds({ serviceIds: (c.req.query("services") ?? "").split(",").filter(Boolean) }, "serviceIds", 10);
   if (!serviceIds.length) throw new ApiError(400, "INVALID_INPUT", { field: "serviceIds" });
   const db = c.env.DB;
+  // Only the length is wanted here, so the day and the person do not matter.
   const [{ durationMin }, station, lane] = await Promise.all([
-    quote(db, { classCode: c.req.query("class") ?? "", serviceIds, products: [], freeWash: false }), readStation(db), readLane(db)]);
+    quote(db, { classCode: c.req.query("class") ?? "", serviceIds, products: [], freeWash: false, coupon: null }, { userId: null, at: now() }), readStation(db), readLane(db)]);
+  if (byManager) station.paused = false;
   return c.json({ durationMin, paused: station.paused,
     days: freeSlots(station, lane.map((j) => [j.slot_start, j.slot_end] as const), durationMin, now()) },
     200, { "Cache-Control": "no-store" });
-});
+}
+customer.get("/slots", (c) => readSlots(c));
 
 const signedIn = requireUser("customer");
 
 customer.post("/quote", signedIn, async (c) => {
   const input = await readInput(c);
   const classCode = input.classCode == null ? null : readText(input, "classCode", 1, 20);
-  return c.json(await quote(c.env.DB, { ...readBasket(input), classCode }));
+  const basket = readBasket(input), userId = c.get("user").id;
+  await takeCoupon(c.env.DB, userId, basket.coupon);
+  return c.json(await quote(c.env.DB, { ...basket, classCode }, { userId, at: readOptional(input, "start", (i, f) => readInt(i, f, 0, 1e10)) ?? now() }));
 });
 
 const mine = async (db: D1Database, id: string, userId: string) => {
@@ -45,17 +57,19 @@ customer.post("/bookings", signedIn, async (c) => {
     userId, vehicleId: readText(input, "vehicleId", 1, 64), basket: readBasket(input),
     photoIds: readIds(input, "photoIds", 6), expectedTotal: readInt(input, "expectedTotal", 0, 1e9),
   };
+  await takeCoupon(db, userId, wash.basket.coupon);
   const id = await once(c, input, (order, record) => book(db, order, record, wash, start));
   return c.json({ order: await mine(db, id, userId) }, 201);
 });
 
 customer.post("/orders", signedIn, async (c) => {
   const input = await readInput(c), db = c.env.DB, userId = c.get("user").id;
-  const products = readProducts(input), total = readInt(input, "expectedTotal", 0, 1e9);
+  const products = readProducts(input), total = readInt(input, "expectedTotal", 0, 1e9), coupon = readCoupon(input);
+  await takeCoupon(db, userId, coupon);
   const id = await once(c, input, async (order, record) => {
     const open = await db.prepare("SELECT count(*) AS n FROM orders WHERE user_id = ? AND status = 'open' AND job_id IS NULL").bind(userId).first<number>("n");
     if (open! >= 5) throw new ApiError(409, "TOO_MANY_ORDERS");
-    await orderProducts(db, order, record, userId, products, total);
+    await orderProducts(db, order, record, userId, products, coupon, total);
   });
   return c.json({ order: await mine(db, id, userId) }, 201);
 });
@@ -88,16 +102,23 @@ customer.post("/orders/:id/review", signedIn, async (c) => {
 });
 
 customer.get("/loyalty", signedIn, async (c) => {
-  const db = c.env.DB, id = c.get("user").id;
-  const [balance, history] = await db.batch<Record<string, string | number | null>>([
-    db.prepare("SELECT coalesce(sum(delta), 0) AS n FROM loyalty_entries WHERE user_id = ?").bind(id),
-    db.prepare(`SELECT l.kind, l.delta, l.created_at AS at, v.make, v.model, v.plate,
-        (SELECT json_group_array(json_object('ar', s.name_ar, 'en', s.name_en, 'ckb', s.name_ckb)) FROM wash_job_services w
-          JOIN services s ON s.id = w.service_id WHERE w.job_id = l.job_id) AS services
-      FROM loyalty_entries l LEFT JOIN wash_jobs j ON j.id = l.job_id LEFT JOIN vehicles v ON v.id = j.vehicle_id
-      WHERE l.user_id = ? ORDER BY l.created_at DESC, l.rowid DESC LIMIT 50`).bind(id),
+  const { history, ...card } = await readLoyalty(c.env.DB, c.get("user").id);
+  // Why the station corrected something is its own note.
+  return c.json({ ...card, history: history.map((h) => ({ ...h, reason: undefined })) });
+});
+
+customer.get("/notifications", signedIn, async (c) => {
+  const [at, id] = readCursor(c), db = c.env.DB, userId = c.get("user").id;
+  const [list, unread] = await db.batch<{ id: string; at: number; n: number }>([
+    db.prepare(`SELECT id, title, body, created_at AS at, read_at IS NOT NULL AS isRead FROM notifications
+      WHERE user_id = ? AND (created_at, id) < (?, ?) ORDER BY created_at DESC, id DESC LIMIT ?`).bind(userId, at, id, PAGE + 1),
+    db.prepare("SELECT count(*) AS n FROM notifications WHERE user_id = ? AND read_at IS NULL").bind(userId),
   ]);
-  const stamps = Number(balance!.results[0]!.n);
-  return c.json({ stamps, freeAfter: FREE_AFTER, freeWashes: Math.floor(stamps / FREE_AFTER),
-    history: history!.results.map((h) => ({ ...h, services: JSON.parse(String(h.services)) as unknown })) });
+  const items = list!.results.slice(0, PAGE), last = items.at(-1);
+  return c.json({ items: items.map((n) => ({ ...n, isRead: (n as unknown as { isRead: number }).isRead === 1 })), unread: unread!.results[0]!.n,
+    nextCursor: list!.results.length > PAGE ? `${last!.at}_${last!.id}` : null });
+});
+customer.post("/notifications/read", signedIn, async (c) => {
+  await c.env.DB.prepare("UPDATE notifications SET read_at = ? WHERE user_id = ? AND read_at IS NULL").bind(now(), c.get("user").id).run();
+  return c.body(null, 204);
 });

@@ -171,7 +171,7 @@ describe("at the station", () => {
   const walkIn = async (services = ["full"]) => {
     const { id } = await (await post("/admin/customers", admin.token, { fullName: "Walk In", phone: newPhone() })).json<{ id: string }>();
     const v = await (await post(`/admin/customers/${id}/vehicles`, admin.token, vehicle())).json<{ id: string }>();
-    return orderOf(await post("/admin/walk-ins", admin.token, { customerId: id, vehicleId: v.id, serviceIds: services }));
+    return orderOf(await post("/admin/walk-ins", admin.token, { customerId: id, vehicleId: v.id, serviceIds: services, expectedTotal: 25000 }));
   };
   const lane = async () => (await read<{ items: Order[] }>("/admin/lane", admin.token)).items;
 
@@ -219,7 +219,7 @@ describe("at the station", () => {
       const { items } = await read<{ items: { id: string; vehicles: object[] }[] }>(`/admin/customers?q=${encodeURIComponent(q)}`, admin.token);
       expect(items, q).toMatchObject([{ id: customer.user.id, vehicles: [{ id: car }] }]);
     }
-    expect(await read("/admin/customers?q=", admin.token)).toEqual({ items: [] });
+    expect(await read("/admin/customers?q=nobody-like-this", admin.token)).toEqual({ items: [], nextCursor: null });
   });
 
   it("takes the cash once, after the wash, with an invoice and one stamp", async () => {

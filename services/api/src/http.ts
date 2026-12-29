@@ -81,6 +81,18 @@ export function readFlag(input: Input, field: string): boolean {
   if (typeof value !== "boolean") throw invalid(field);
   return value;
 }
+/** Null when it is missing. Otherwise it has to be right. */
+export const readOptional = <T>(input: Input, field: string, read: (input: Input, field: string) => T): T | null =>
+  input[field] == null ? null : read(input, field);
+export function readList<T>(input: Input, field: string, max: number, read: (item: Input) => T): T[] {
+  const value = input[field] ?? [];
+  if (!Array.isArray(value) || value.length > max) throw invalid(field);
+  return value.map((item: unknown) => {
+    if (typeof item !== "object" || item === null) throw invalid(field);
+    try { return read(item as Input); } catch { throw invalid(field); }
+  });
+}
+export const DAY_PATTERN = /^\d{4}-\d\d-\d\d$/;
 export function readIds(input: Input, field: string, max: number): string[] {
   const value = input[field] ?? [];
   if (!Array.isArray(value) || value.length > max || value.some((v) => typeof v !== "string" || !v || v.length > 64)

@@ -3,7 +3,8 @@ const OFFSET = 3 * 3600;
 export const DAY = 86400;
 export const dayOf = (at: number) => Math.floor((at + OFFSET) / DAY);
 export const dayStart = (day: number) => day * DAY - OFFSET;
-const weekdayOf = (day: number) => (day + 4) % 7;
+/** 0 Sunday to 6 Saturday. */
+export const weekdayOf = (day: number) => (day + 4) % 7;
 export const isoDay = (day: number) => new Date(day * DAY * 1000).toISOString().slice(0, 10);
 
 export type Span = readonly [start: number, end: number];
@@ -45,7 +46,9 @@ const breaksOn = (station: Station, day: number): Span[] => station.breaks
  *  Closing time is not a limit here: a queue that ran over is finished, not abandoned. */
 export function firstFit(station: Station, busy: readonly Span[], from: number, length: number): number {
   for (let start = from; ;) {
-    const blocks = [...busy, ...breaksOn(station, dayOf(start)), ...breaksOn(station, dayOf(start + length))];
+    // Breaks can leave no gap long enough for a wash. After three days of looking, the wash wins.
+    const breaks = start - from < 3 * DAY ? [...breaksOn(station, dayOf(start)), ...breaksOn(station, dayOf(start + length))] : [];
+    const blocks = [...busy, ...breaks];
     const block = blocks.find(([s, e]) => s < start + length && e > start);
     if (!block) return start;
     start = block[1];

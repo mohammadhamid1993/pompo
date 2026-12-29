@@ -72,8 +72,7 @@ async function explain(db: D1Database, id: string, userId: string): Promise<neve
   const row = await db.prepare("SELECT 1 FROM vehicles WHERE id = ? AND user_id = ? AND removed_at IS NULL").bind(id, userId).first();
   throw row ? new ApiError(409, "VEHICLE_BUSY") : new ApiError(404, "NOT_FOUND");
 }
-vehicles.put("/:id", async (c) => {
-  const v = readVehicle(await readInput(c)), db = c.env.DB, id = c.req.param("id"), userId = c.get("user").id;
+export async function updateVehicle(db: D1Database, id: string, userId: string, v: Vehicle) {
   let changes: number;
   try {
     changes = (await db.prepare(`UPDATE vehicles SET class_code = ?, make = ?, model = ?, year = ?, color = ?, plate = ?, plate_key = ?
@@ -81,13 +80,18 @@ vehicles.put("/:id", async (c) => {
       .bind(v.classCode, v.make, v.model, v.year, v.color, v.plate, v.key, id, userId).run()).meta.changes;
   } catch (error) { throw refused(error); }
   if (!changes) await explain(db, id, userId);
-  return c.body(null, 204);
-});
-vehicles.delete("/:id", async (c) => {
-  const db = c.env.DB, id = c.req.param("id"), userId = c.get("user").id;
+}
+export async function removeVehicle(db: D1Database, id: string, userId: string) {
   const { meta } = await db.prepare(`UPDATE vehicles SET removed_at = ? WHERE id = ? AND user_id = ? AND removed_at IS NULL AND NOT ${busy}`)
     .bind(now(), id, userId).run();
   if (!meta.changes) await explain(db, id, userId);
+}
+vehicles.put("/:id", async (c) => {
+  await updateVehicle(c.env.DB, c.req.param("id"), c.get("user").id, readVehicle(await readInput(c)));
+  return c.body(null, 204);
+});
+vehicles.delete("/:id", async (c) => {
+  await removeVehicle(c.env.DB, c.req.param("id"), c.get("user").id);
   return c.body(null, 204);
 });
 
