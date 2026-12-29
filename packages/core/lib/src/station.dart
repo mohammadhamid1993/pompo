@@ -92,24 +92,41 @@ class OrderLine {
   final int quantity, unitPrice;
 }
 
+/// The offer or coupon a bill was given.
+class AppliedPromotion {
+  const AppliedPromotion({required this.name, required this.code});
+  factory AppliedPromotion.fromJson(Json json) => AppliedPromotion(
+    name: Text3.fromJson(json['name'] as Json),
+    code: json['code'] as String?,
+  );
+  final Text3 name;
+  final String? code;
+}
+
 /// What something costs, as the API worked it out. The apps never add up prices.
 class Bill {
   const Bill({
     required this.lines,
     required this.subtotal,
     required this.discount,
+    required this.promotion,
     required this.freeWashValue,
     required this.total,
   });
   factory Bill.fromJson(Json json) => Bill(
     lines: _list(json['lines']).map(OrderLine.fromJson).toList(),
     subtotal: json['subtotal'] as int,
-    discount: json['discount'] as int? ?? 0,
+    discount: json['discount'] as int,
+    promotion: switch (json['promotion']) {
+      final Json promotion => AppliedPromotion.fromJson(promotion),
+      _ => null,
+    },
     freeWashValue: json['freeWashValue'] as int,
     total: json['total'] as int,
   );
   final List<OrderLine> lines;
   final int subtotal, discount, freeWashValue, total;
+  final AppliedPromotion? promotion;
 }
 
 enum WashStatus { waiting, washing, completed, cancelled }
@@ -123,6 +140,7 @@ class Wash {
     required this.promisedStart,
     required this.lateMoves,
     required this.noShow,
+    required this.arrivedAt,
     required this.ahead,
     required this.make,
     required this.model,
@@ -144,6 +162,7 @@ class Wash {
       promisedStart: json['promisedStart'] as int,
       lateMoves: json['lateMoves'] as int,
       noShow: json['noShow'] as bool,
+      arrivedAt: json['arrivedAt'] as int?,
       ahead: json['ahead'] as int,
       make: vehicle['make'] as String,
       model: vehicle['model'] as String,
@@ -159,6 +178,9 @@ class Wash {
   final WashStatus status;
   final String make, model, plate, classCode;
   final List<String> photoIds;
+
+  /// When the station confirmed that the car is there.
+  final int? arrivedAt;
   final int? stars;
   final String? comment;
   bool get isLive =>
@@ -196,6 +218,20 @@ class Invoice {
 
 enum OrderStatus { open, paid, cancelled }
 
+class OrderCustomer {
+  const OrderCustomer({
+    required this.id,
+    required this.fullName,
+    required this.phone,
+  });
+  factory OrderCustomer.fromJson(Json json) => OrderCustomer(
+    id: json['id'] as String,
+    fullName: json['fullName'] as String,
+    phone: json['phone'] as String,
+  );
+  final String id, fullName, phone;
+}
+
 /// A wash with whatever was bought beside it, or products alone.
 class Order {
   const Order({
@@ -203,6 +239,7 @@ class Order {
     required this.number,
     required this.status,
     required this.createdAt,
+    required this.customer,
     required this.bill,
     required this.wash,
     required this.invoice,
@@ -212,6 +249,10 @@ class Order {
     number: json['number'] as int,
     status: OrderStatus.values.byName(json['status'] as String),
     createdAt: json['createdAt'] as int,
+    customer: switch (json['customer']) {
+      final Json customer => OrderCustomer.fromJson(customer),
+      _ => null,
+    },
     bill: Bill.fromJson(json),
     wash: json['wash'] == null ? null : Wash.fromJson(json['wash'] as Json),
     invoice: json['invoice'] == null
@@ -221,6 +262,9 @@ class Order {
   final String id;
   final int number, createdAt;
   final OrderStatus status;
+
+  /// Null for products sold at the counter to someone without a name.
+  final OrderCustomer? customer;
   final Bill bill;
   final Wash? wash;
   final Invoice? invoice;
@@ -230,15 +274,36 @@ class Order {
       (wash == null || wash!.status == WashStatus.waiting);
 }
 
-class OrderList {
-  const OrderList(this.items, this.nextCursor);
-  final List<Order> items;
+/// The part of a long list fetched so far.
+class Paged<T> {
+  const Paged(this.items, this.nextCursor);
+  final List<T> items;
   final String? nextCursor;
+}
+
+/// What the station wrote to the customer.
+class Message {
+  const Message({
+    required this.title,
+    required this.body,
+    required this.at,
+    required this.isRead,
+  });
+  factory Message.fromJson(Json json) => Message(
+    title: json['title'] as String,
+    body: json['body'] as String,
+    at: json['at'] as int,
+    isRead: json['isRead'] as bool,
+  );
+  final String title, body;
+  final int at;
+  final bool isRead;
 }
 
 class LoyaltyEntry {
   const LoyaltyEntry({
     required this.kind,
+    required this.reason,
     required this.delta,
     required this.at,
     required this.vehicle,
@@ -246,6 +311,7 @@ class LoyaltyEntry {
   });
   factory LoyaltyEntry.fromJson(Json json) => LoyaltyEntry(
     kind: json['kind'] as String,
+    reason: json['reason'] as String?,
     delta: json['delta'] as int,
     at: json['at'] as int,
     vehicle: json['make'] == null
@@ -256,6 +322,9 @@ class LoyaltyEntry {
 
   /// earn, redeem or correction.
   final String kind;
+
+  /// Why the station corrected it. Only the manager is told.
+  final String? reason;
   final int delta, at;
   final String? vehicle;
   final List<Text3> services;

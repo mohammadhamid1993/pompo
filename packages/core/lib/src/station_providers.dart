@@ -40,25 +40,59 @@ final orderProvider = FutureProvider.autoDispose.family<Order, String>((
 }, retry: (_, _) => null);
 
 final ordersProvider =
-    AsyncNotifierProvider.autoDispose<OrdersNotifier, OrderList>(
+    AsyncNotifierProvider.autoDispose<OrdersNotifier, Paged<Order>>(
       OrdersNotifier.new,
       retry: (_, _) => null,
     );
 
-class OrdersNotifier extends AsyncNotifier<OrderList> {
+/// A list that grows a page at a time.
+abstract class PagedNotifier<T> extends AsyncNotifier<Paged<T>> {
+  Future<Paged<T>> page(String? cursor);
+
   @override
-  Future<OrderList> build() {
-    _forPerson(ref);
-    return ref.watch(apiProvider).orders();
-  }
+  Future<Paged<T>> build() => page(null);
 
   Future<void> more() async {
     final shown = state.value;
     if (shown?.nextCursor == null) return;
-    final next = await ref.read(apiProvider).orders(shown!.nextCursor);
+    final next = await page(shown!.nextCursor);
     if (!ref.mounted || !identical(state.value, shown)) return;
-    state = AsyncData(
-      OrderList([...shown.items, ...next.items], next.nextCursor),
+    state = AsyncData(Paged([...shown.items, ...next.items], next.nextCursor));
+  }
+}
+
+class OrdersNotifier extends PagedNotifier<Order> {
+  @override
+  Future<Paged<Order>> build() {
+    _forPerson(ref);
+    return super.build();
+  }
+
+  @override
+  Future<Paged<Order>> page(String? cursor) =>
+      ref.read(apiProvider).orders(cursor);
+}
+
+final messagesProvider =
+    AsyncNotifierProvider.autoDispose<MessagesNotifier, Paged<Message>>(
+      MessagesNotifier.new,
+      retry: (_, _) => null,
     );
+
+class MessagesNotifier extends PagedNotifier<Message> {
+  /// How many are new, all pages counted.
+  int unread = 0;
+
+  @override
+  Future<Paged<Message>> build() {
+    _forPerson(ref);
+    return super.build();
+  }
+
+  @override
+  Future<Paged<Message>> page(String? cursor) async {
+    final answer = await ref.read(apiProvider).messages(cursor);
+    unread = answer.unread;
+    return answer.page;
   }
 }

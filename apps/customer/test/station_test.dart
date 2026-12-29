@@ -9,6 +9,7 @@ import 'package:bombo_customer/screens/splash_screen.dart';
 import 'package:bombo_customer/screens/vehicles_screen.dart';
 import 'package:bombo_design/bombo_design.dart';
 import 'package:bombo_l10n/bombo_l10n.dart';
+import 'package:bombo_shared/bombo_shared.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -46,6 +47,7 @@ Json _service(String id, int price, {List<String> includes = const []}) => {
   },
   'includes': includes,
   'isWash': true,
+  'imageIds': <Object>[],
 };
 // Saturday 2027-01-02, 10:00 and 11:00 in Baghdad.
 const _ten = 1798873200, _eleven = _ten + 3600;
@@ -99,8 +101,9 @@ Json _order({
 };
 
 class _Refusal implements Exception {
-  const _Refusal(this.code);
+  const _Refusal(this.code, [this.field]);
   final String code;
+  final String? field;
 }
 
 void main() {
@@ -127,6 +130,16 @@ void main() {
         'services': [
           _service('exterior', 15000),
           _service('full', 25000, includes: ['exterior']),
+        ],
+        'offers': [
+          {
+            'name': _t('Friday offer'),
+            'kind': 'percent',
+            'value': 10,
+            'weekday': 5,
+            'endsAt': 1798837200,
+            'minTotal': 20000,
+          },
         ],
       },
       'GET /v1/vehicles': (_) => {
@@ -172,11 +185,26 @@ void main() {
           },
         ],
       },
+      'GET /v1/notifications': (_) => {
+        'unread': 1,
+        'nextCursor': null,
+        'items': [
+          {
+            'id': 'n1',
+            'title': 'Eid hours',
+            'body': 'We open at noon',
+            'at': _ten,
+            'isRead': false,
+          },
+        ],
+      },
+      'POST /v1/notifications/read': (_) => <String, Object>{},
       'POST /v1/quote': (body) => {
         'lines': [
           {'name': _t('full'), 'quantity': 1, 'unitPrice': 25000},
         ],
         'subtotal': 25000,
+        'discount': 0,
         'freeWashValue': body['freeWash'] == true ? 25000 : 0,
         'total': body['freeWash'] == true ? 0 : 25000,
       },
@@ -208,7 +236,7 @@ void main() {
                 } on _Refusal catch (refusal) {
                   return http.Response(
                     jsonEncode({
-                      'error': {'code': refusal.code},
+                      'error': {'code': refusal.code, 'field': ?refusal.field},
                     }),
                     409,
                   );
@@ -318,7 +346,59 @@ void main() {
       ],
       'freeWash': true,
       'classCode': 'sedan',
+      'start': _ten,
     });
+  });
+
+  testWidgets('books with a coupon, and says why one is refused', (
+    tester,
+  ) async {
+    final plain = api['POST /v1/quote']!;
+    api['POST /v1/quote'] = (body) => switch (body['coupon']) {
+      null => plain(body),
+      'GOOD' => {
+        ...plain(body)! as Json,
+        'discount': 5000,
+        'promotion': {'code': 'GOOD', 'name': _t('Welcome gift')},
+        'total': 20000,
+      },
+      _ => throw const _Refusal('COUPON_USED', 'coupon'),
+    };
+    api['POST /v1/bookings'] = (_) => {'order': _order()};
+    await open(tester);
+    await reachSummary(tester);
+    final field = find.widgetWithText(TextField, 'Discount code');
+    await tester.enterText(field, 'old');
+    await press(tester, find.text('Apply'));
+    expect(find.text('This code has already been used'), findsOneWidget);
+    expect(button('Confirm booking'), findsOneWidget);
+    await tester.enterText(field, 'GOOD');
+    await press(tester, find.text('Apply'));
+    expect(find.text('Welcome gift'), findsOneWidget);
+    expect(find.text('20,000 IQD'), findsOneWidget);
+    await press(tester, button('Confirm booking'));
+    final booking = sent.lastWhere((s) => s.$1 == 'POST /v1/bookings').$2;
+    expect((booking['coupon'], booking['expectedTotal']), ('GOOD', 20000));
+  });
+
+  testWidgets('shows the offers, and the messages once', (tester) async {
+    await open(tester);
+    expect(find.text('Friday offer'), findsOneWidget);
+    // It ends as Saturday begins, so Friday is its last day.
+    expect(
+      find.text('10% off · Friday · on 20,000 IQD or more · until Friday 1/1'),
+      findsOneWidget,
+    );
+    expect(find.text('1'), findsOneWidget);
+    api['POST /v1/notifications/read'] = (_) {
+      final before = api['GET /v1/notifications']!({})! as Json;
+      api['GET /v1/notifications'] = (_) => {...before, 'unread': 0};
+      return <String, Object>{};
+    };
+    await press(tester, find.byTooltip('Messages'));
+    expect(find.text('Eid hours'), findsOneWidget);
+    await press(tester, find.byTooltip('Back'));
+    expect(find.text('1'), findsNothing);
   });
 
   testWidgets('follows the wash, and stops offering to cancel once it began', (

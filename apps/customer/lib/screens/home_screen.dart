@@ -1,13 +1,14 @@
 import 'package:bombo_core/bombo_core.dart';
 import 'package:bombo_design/bombo_design.dart';
 import 'package:bombo_l10n/bombo_l10n.dart';
+import 'package:bombo_shared/bombo_shared.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'booking_screen.dart';
+import 'inbox_screen.dart';
 import 'language_screen.dart';
 import 'order_screen.dart';
-import 'orders_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -19,7 +20,8 @@ class HomeScreen extends ConsumerWidget {
         onRefresh: () async {
           ref
             ..invalidate(catalogProvider)
-            ..invalidate(ordersProvider);
+            ..invalidate(ordersProvider)
+            ..invalidate(messagesProvider);
           try {
             await ref.read(catalogProvider.future);
           } on ApiException {
@@ -87,6 +89,7 @@ class _Hero extends StatelessWidget {
                     ],
                   ),
                 ),
+                const InboxButton(),
                 BomboRoundButton(
                   icon: 'globe',
                   tooltip: texts.changeLanguage,
@@ -173,6 +176,10 @@ class _CatalogViewState extends ConsumerState<_CatalogView> {
           const SizedBox(height: 16),
         ],
         const _LiveWash(),
+        for (final offer in catalog.offers) ...[
+          _OfferCard(offer),
+          const SizedBox(height: 12),
+        ],
         Text(texts.ourServices, style: BomboText.h2),
         Text(
           texts.pickClass,
@@ -249,6 +256,42 @@ class _LiveWash extends ConsumerWidget {
   }
 }
 
+class _OfferCard extends StatelessWidget {
+  const _OfferCard(this.offer);
+  final Offer offer;
+  @override
+  Widget build(BuildContext context) {
+    final texts = AppTexts.of(context);
+    final language = Localizations.localeOf(context).languageCode;
+    return BomboCard(
+      child: Row(
+        spacing: 12,
+        children: [
+          const BomboIcon('tag', size: 32, color: BomboColors.berry),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(offer.name.of(language), style: BomboText.h3),
+                Text(
+                  offerSummary(
+                    texts,
+                    isPercent: offer.isPercent,
+                    value: offer.value,
+                    weekday: offer.weekday,
+                    minTotal: offer.minTotal,
+                    endsAt: offer.endsAt,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _ServiceRow extends StatelessWidget {
   const _ServiceRow(
     this.service, {
@@ -278,7 +321,10 @@ class _ServiceRow extends StatelessWidget {
       child: Row(
         spacing: 12,
         children: [
-          ServiceBadge(service.icon),
+          if (service.imageIds.firstOrNull case final image?)
+            MediaPicture(image, size: 64)
+          else
+            ServiceBadge(service.icon),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

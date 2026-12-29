@@ -109,12 +109,14 @@ class BomboChoice extends StatelessWidget {
     this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
   });
   final bool selected;
-  final VoidCallback onTap;
+
+  /// Null when there is nothing to press.
+  final VoidCallback? onTap;
   final Widget child;
   final EdgeInsetsGeometry padding;
   @override
   Widget build(BuildContext context) => Semantics(
-    button: true,
+    button: onTap != null,
     selected: selected,
     child: Material(
       color: selected ? BomboColors.sky : Colors.white,
@@ -272,6 +274,7 @@ class BomboField extends StatelessWidget {
     this.obscure = false,
     this.suffix,
     this.onSubmitted,
+    this.lines = 1,
   });
   final String label;
   final TextEditingController controller;
@@ -283,6 +286,7 @@ class BomboField extends StatelessWidget {
   final bool leftToRight;
   final bool obscure;
   final Widget? suffix;
+  final int lines;
 
   /// Given to the last field of a form only; the others move to the next one.
   final VoidCallback? onSubmitted;
@@ -302,6 +306,8 @@ class BomboField extends StatelessWidget {
           ? TextAlign.right
           : TextAlign.start,
       obscureText: obscure,
+      minLines: lines,
+      maxLines: lines,
       autocorrect: false,
       enableSuggestions: !obscure,
       textInputAction: onSubmitted == null
@@ -420,6 +426,9 @@ class ServiceBadge extends StatelessWidget {
   const ServiceBadge(this.icon, {super.key, this.size = 52});
   final String icon;
   final double size;
+
+  /// The ones there are.
+  static Iterable<String> get icons => _looks.keys;
   static const _looks = {
     'car': (BomboColors.sky, BomboColors.deep),
     'seat': (BomboColors.pinkPale, BomboColors.berry),

@@ -1,14 +1,13 @@
 import 'package:bombo_core/bombo_core.dart';
 import 'package:bombo_design/bombo_design.dart';
 import 'package:bombo_l10n/bombo_l10n.dart';
+import 'package:bombo_shared/bombo_shared.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'form_page.dart';
 import 'order_screen.dart';
-import 'shop_screen.dart';
 import 'vehicles_screen.dart';
 
 Future<void> openBooking(BuildContext context, WidgetRef ref) async {
@@ -36,29 +35,18 @@ class _BookingScreenState extends ConsumerState<BookingScreen> with Submitting {
   int _step = 0;
   String? _vehicleId;
   final Set<String> _services = {};
-  int _day = 0;
   int? _start;
   final Cart _cart = {};
   final List<({String id, Uint8List bytes})> _photos = [];
   bool _freeWash = false;
-  Future<Bill>? _bill;
 
-  /// In the catalogue's order, so equal choices ask the same question.
-  String _servicesKey(Catalog catalog) =>
-      catalog.services.map((s) => s.id).where(_services.contains).join(',');
+  /// Goes up when the price has to be asked for again.
+  int _attempt = 0;
 
   void _toggle(WashService service, Catalog catalog) => setState(() {
     _start = null;
     _freeWash = false;
-    if (_services.remove(service.id)) return;
-    _services
-      ..removeAll(service.includes)
-      ..removeWhere(
-        (id) => catalog.services.any(
-          (s) => s.id == id && s.includes.contains(service.id),
-        ),
-      )
-      ..add(service.id);
+    toggleService(_services, service, catalog.services);
   });
 
   Map<String, Object?> _basket() => {
@@ -67,43 +55,29 @@ class _BookingScreenState extends ConsumerState<BookingScreen> with Submitting {
     'freeWash': _freeWash,
   };
 
-  void _price(Vehicle vehicle) => setState(() {
-    _bill = ref.read(apiProvider).quote({
-      ..._basket(),
-      'classCode': vehicle.classCode,
-    });
-  });
-
   Future<void> _addPhoto() async {
     final api = ref.read(apiProvider);
-    final XFile? file;
-    try {
-      // Shrunk on the phone: a clear photo of a car needs no more.
-      file = await ImagePicker().pickImage(
-        source: ImageSource.gallery,
-        maxWidth: 1600,
-        maxHeight: 1600,
-        imageQuality: 75,
-      );
-    } on Exception {
-      if (mounted) say(context, AppTexts.of(context).errorPhoto);
-      return;
-    }
-    if (file == null) return;
-    final bytes = await file.readAsBytes();
+    final bytes = await pickPicture(context);
+    if (bytes == null || !mounted) return;
     await submit(() async {
       final id = await api.uploadPhoto(bytes);
       _photos.add((id: id, bytes: bytes));
     });
   }
 
-  Future<void> _confirm(Vehicle vehicle, Bill bill, SlotQuery query) async {
+  Future<void> _confirm(
+    Vehicle vehicle,
+    Bill bill,
+    String? coupon,
+    SlotQuery query,
+  ) async {
     final api = ref.read(apiProvider);
     final request = {
       ..._basket(),
       'vehicleId': vehicle.id,
       'start': _start,
       'photoIds': [for (final photo in _photos) photo.id],
+      'coupon': ?coupon,
       'expectedTotal': bill.total,
     };
     Order? order;
@@ -140,7 +114,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> with Submitting {
       ..invalidate(catalogProvider)
       ..invalidate(productsProvider)
       ..invalidate(loyaltyProvider);
-    _price(vehicle);
+    setState(() => _attempt++);
   }
 
   @override
@@ -160,7 +134,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> with Submitting {
         ? null
         : (
             classCode: vehicle.classCode,
-            services: _servicesKey(catalog.requireValue),
+            services: servicesKey(_services, catalog.requireValue.services),
           );
     final step = query == null ? 0 : _step;
     return PopScope(
@@ -178,12 +152,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> with Submitting {
           ),
           1 => BomboButton(
             label: texts.next,
-            onPressed: _start == null
-                ? null
-                : () {
-                    _step = 2;
-                    _price(vehicle!);
-                  },
+            onPressed: _start == null ? null : () => setState(() => _step = 2),
           ),
           _ => null,
         },
@@ -203,7 +172,11 @@ class _BookingScreenState extends ConsumerState<BookingScreen> with Submitting {
             1 => AsyncBody(
               ref.watch(slotsProvider(query!)),
               onRetry: () => ref.invalidate(slotsProvider(query)),
-              builder: (slots) => _times(texts, slots),
+              builder: (slots) => TimePicker(
+                slots: slots,
+                value: _start,
+                onChanged: (start) => setState(() => _start = start),
+              ),
             ),
             _ => _summary(texts, vehicle!, query!),
           },
@@ -218,7 +191,6 @@ class _BookingScreenState extends ConsumerState<BookingScreen> with Submitting {
     Garage garage,
     Vehicle? vehicle,
   ) {
-    final language = Localizations.localeOf(context).languageCode;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
@@ -245,81 +217,13 @@ class _BookingScreenState extends ConsumerState<BookingScreen> with Submitting {
         ),
         if (vehicle != null) ...[
           Text(texts.chooseServices, style: BomboText.h2),
-          for (final service in catalog.services)
-            if (service.prices[vehicle.classCode] case final price?)
-              BomboChoice(
-                selected: _services.contains(service.id),
-                onTap: () => _toggle(service, catalog),
-                child: Row(
-                  spacing: 12,
-                  children: [
-                    ServiceBadge(service.icon, size: 44),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(service.name.of(language), style: BomboText.h3),
-                          Text(
-                            '${texts.iqd(price.price)} · '
-                            '${texts.minutes(price.durationMin)}',
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (_services.contains(service.id))
-                      const BomboIcon('check', color: BomboColors.deep),
-                  ],
-                ),
-              ),
-          if (!catalog.services.any(
-            (s) => s.prices.containsKey(vehicle.classCode),
-          ))
-            Text(texts.priceSoon),
-        ],
-      ],
-    );
-  }
-
-  Widget _times(AppTexts texts, Slots slots) {
-    if (slots.days.isEmpty) {
-      return BomboMessage(mood: BomboMood.sad, title: texts.noTimes, body: '');
-    }
-    final day = _day.clamp(0, slots.days.length - 1);
-    final bold = BomboText.body.copyWith(fontWeight: FontWeight.w700);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 16,
-      children: [
-        Text(texts.minutes(slots.durationMin), textAlign: TextAlign.center),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            spacing: 8,
-            children: [
-              for (final (i, starts) in slots.days.indexed)
-                BomboChoice(
-                  selected: i == day,
-                  onTap: () => setState(() {
-                    _day = i;
-                    _start = null;
-                  }),
-                  child: Text(texts.dayOf(starts.first), style: bold),
-                ),
-            ],
+          ServicePicker(
+            services: catalog.services,
+            classCode: vehicle.classCode,
+            chosen: _services,
+            onTap: (service) => _toggle(service, catalog),
           ),
-        ),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final start in slots.days[day])
-              BomboChoice(
-                selected: start == _start,
-                onTap: () => setState(() => _start = start),
-                child: Text(clockOf(start), style: bold),
-              ),
-          ],
-        ),
+        ],
       ],
     );
   }
@@ -359,10 +263,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> with Submitting {
         if (freeWashes > 0 && hasWash)
           BomboChoice(
             selected: _freeWash,
-            onTap: () {
-              _freeWash = !_freeWash;
-              _price(vehicle);
-            },
+            onTap: () => setState(() => _freeWash = !_freeWash),
             child: Row(
               spacing: 12,
               children: [
@@ -417,48 +318,31 @@ class _BookingScreenState extends ConsumerState<BookingScreen> with Submitting {
           ProductList(
             products: products,
             cart: _cart,
-            onChanged: (id, n) {
-              _cart[id] = n;
-              _price(vehicle);
-            },
+            onChanged: (id, n) => setState(() => _cart[id] = n),
           ),
         ],
-        FutureBuilder(
-          future: _bill,
-          builder: (context, result) {
-            final settled = result.connectionState == ConnectionState.done;
-            return AsyncBody<Bill>(
-              switch (result) {
-                AsyncSnapshot(:final error?) when settled => AsyncError(
-                  error,
-                  StackTrace.empty,
-                ),
-                // The last bill stays while a new one is worked out, but
-                // cannot be confirmed.
-                AsyncSnapshot(:final data?) => AsyncData(data),
-                _ => const AsyncLoading(),
-              },
-              onRetry: () => _price(vehicle),
-              builder: (bill) => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 16,
-                children: [
-                  BomboCard(child: BillView(bill)),
-                  Text(texts.payAtStation, textAlign: TextAlign.center),
-                  if (anyProblem(texts.error) case final text?)
-                    BomboProblem(text),
-                  BomboButton(
-                    label: busy || !settled
-                        ? texts.loading
-                        : texts.confirmBooking,
-                    onPressed: busy || !settled
-                        ? null
-                        : () => _confirm(vehicle, bill, query),
-                  ),
-                ],
-              ),
-            );
+        LiveBill(
+          basket: {
+            ..._basket(),
+            'classCode': vehicle.classCode,
+            'start': _start,
           },
+          attempt: _attempt,
+          quote: ref.read(apiProvider).quote,
+          builder: (bill, coupon, {required settled}) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 16,
+            children: [
+              Text(texts.payAtStation, textAlign: TextAlign.center),
+              if (anyProblem(texts.error) case final text?) BomboProblem(text),
+              BomboButton(
+                label: busy || !settled ? texts.loading : texts.confirmBooking,
+                onPressed: busy || !settled
+                    ? null
+                    : () => _confirm(vehicle, bill, coupon, query),
+              ),
+            ],
+          ),
         ),
       ],
     );

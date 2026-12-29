@@ -43,8 +43,10 @@ void main() {
             },
             'includes': ['exterior'],
             'isWash': true,
+            'imageIds': <Object>[],
           },
         ],
+        'offers': <Object>[],
       });
     }).catalog();
     expect(catalog.bookingsPaused, isTrue);

@@ -11,11 +11,10 @@ dependencies:
   bombo_core: any
   bombo_design: any
   bombo_l10n: any
+  bombo_shared: any
   flutter_riverpod: ^3.5.0
   material_ui: ^1.14.0
-  image_picker: ^1.2.4
   qr_flutter: ^4.1.0
-  url_launcher: ^6.3.3
 dev_dependencies:
   flutter_test:
     sdk: flutter

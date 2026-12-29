@@ -23,6 +23,20 @@ extension BomboFormats on AppTexts {
     ('INVALID_INPUT', 'year') => errorYear,
     ('INVALID_INPUT', 'make' || 'model' || 'color') => errorRequired,
     ('INVALID_INPUT', 'photoIds') => errorPhoto,
+    ('INVALID_INPUT', 'tendered') => errorTendered,
+    ('INVALID_INPUT', _?) => errorEntry,
+    ('COUPON_INVALID', _) => errorCouponInvalid,
+    ('COUPON_USED' || 'PROMOTION_UNAVAILABLE', _) => errorCouponUsed,
+    ('COUPON_MINIMUM', _) => errorCouponMinimum,
+    ('COUPON_WRONG_DAY', _) => errorCouponDay,
+    ('COUPON_NOT_FOR_THIS', _) => errorCouponItems,
+    ('CODE_TAKEN', _) => errorCodeTaken,
+    ('PHONE_IN_USE', _) => errorPhoneInUse,
+    ('LANE_BUSY', _) => errorLaneBusy,
+    ('ALREADY_PAID', _) => errorAlreadyPaid,
+    ('WASH_NOT_COMPLETED', _) => errorNotCompleted,
+    ('BAD_TRANSITION' || 'KEY_REUSED', _) => errorTransition,
+    ('NOT_FOUND', _) => errorNotFound,
     ('NOT_AN_IMAGE' || 'TOO_LARGE', _) => errorPhoto,
     ('PLATE_YOURS', _) => errorPlateYours,
     ('PLATE_TAKEN', _) => errorPlateTaken,
@@ -79,3 +93,9 @@ String latinDigits(String text) => text.replaceAllMapped(
   RegExp('[٠-٩۰-۹]'),
   (match) => '${match[0]!.codeUnitAt(0) & 0xf}',
 );
+
+/// The unix time of [minutes] into a day on the station's clock.
+int stationSeconds(DateTime day, [int minutes = 0]) =>
+    DateTime.utc(day.year, day.month, day.day).millisecondsSinceEpoch ~/ 1000 +
+    minutes * 60 -
+    3 * 3600;

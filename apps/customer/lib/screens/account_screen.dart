@@ -1,6 +1,7 @@
 import 'package:bombo_core/bombo_core.dart';
 import 'package:bombo_design/bombo_design.dart';
 import 'package:bombo_l10n/bombo_l10n.dart';
+import 'package:bombo_shared/bombo_shared.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';

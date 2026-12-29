@@ -11,8 +11,10 @@ dependencies:
   bombo_core: any
   bombo_design: any
   bombo_l10n: any
+  bombo_shared: any
   flutter_riverpod: ^3.5.0
   material_ui: ^1.14.0
+  mobile_scanner: ^7.5.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

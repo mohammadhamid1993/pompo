@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'sign_in_screen.dart';
-import 'status_screen.dart';
+import 'shell.dart';
 
 class AdminApp extends ConsumerWidget {
   const AdminApp({super.key});
@@ -22,7 +22,7 @@ class AdminApp extends ConsumerWidget {
         body: Center(child: CircularProgressIndicator()),
       ),
       AsyncValue(value: null) => const AdminSignInScreen(),
-      _ => const StatusScreen(),
+      _ => const Shell(),
     },
   );
 }

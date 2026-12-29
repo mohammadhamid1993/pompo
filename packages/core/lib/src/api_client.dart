@@ -41,7 +41,7 @@ class ApiClient {
   void Function()? onSessionEnded;
 
   Future<Catalog> catalog() async =>
-      _parse(await _send('GET', '/v1/catalog'), Catalog.fromJson);
+      parse(await send('GET', '/v1/catalog'), Catalog.fromJson);
 
   Future<Session> register({
     required String fullName,
@@ -63,11 +63,11 @@ class ApiClient {
     required String password,
   }) => _session('admin-login', {'phone': phone, 'password': password});
 
-  Future<void> logout() => _send('POST', '/v1/auth/logout');
+  Future<void> logout() => send('POST', '/v1/auth/logout');
 
   /// Succeeds whether or not the phone has an account.
   Future<void> requestPasswordReset(String phone) =>
-      _send('POST', '/v1/auth/password-reset', {'phone': phone});
+      send('POST', '/v1/auth/password-reset', {'phone': phone});
 
   Future<Session> confirmPasswordReset({
     required String phone,
@@ -79,11 +79,11 @@ class ApiClient {
     'password': password,
   });
 
-  Future<Account> me() async => _account(await _send('GET', '/v1/me'));
+  Future<Account> me() async => _account(await send('GET', '/v1/me'));
 
   Future<Account> updateMe({String? fullName, String? locale}) async =>
       _account(
-        await _send('PATCH', '/v1/me', {
+        await send('PATCH', '/v1/me', {
           'fullName': ?fullName,
           'locale': ?locale,
         }),
@@ -92,30 +92,30 @@ class ApiClient {
   Future<void> changePassword({
     required String current,
     required String password,
-  }) => _send('POST', '/v1/me/password', {
+  }) => send('POST', '/v1/me/password', {
     'currentPassword': current,
     'password': password,
   });
 
   Future<Garage> garage() async =>
-      _parse(await _send('GET', '/v1/vehicles'), Garage.fromJson);
+      parse(await send('GET', '/v1/vehicles'), Garage.fromJson);
 
   /// False when the plate is linked to someone else: the manager will decide.
   Future<bool> addVehicle(Map<String, Object?> vehicle) async =>
-      (await _send('POST', '/v1/vehicles', vehicle))['claimed'] == false;
+      (await send('POST', '/v1/vehicles', vehicle))['claimed'] == false;
 
   Future<void> updateVehicle(String id, Map<String, Object?> vehicle) =>
-      _send('PUT', '/v1/vehicles/$id', vehicle);
+      send('PUT', '/v1/vehicles/$id', vehicle);
 
-  Future<void> removeVehicle(String id) => _send('DELETE', '/v1/vehicles/$id');
+  Future<void> removeVehicle(String id) => send('DELETE', '/v1/vehicles/$id');
 
-  Future<Slots> slots(String classCode, String services) async => _parse(
-    await _send('GET', '/v1/slots?class=$classCode&services=$services'),
+  Future<Slots> slots(String classCode, String services) async => parse(
+    await send('GET', '/v1/slots?class=$classCode&services=$services'),
     Slots.fromJson,
   );
 
-  Future<List<Product>> products() async => _parse(
-    await _send('GET', '/v1/products'),
+  Future<List<Product>> products() async => parse(
+    await send('GET', '/v1/products'),
     (json) => [
       for (final p in json['products'] as List<dynamic>)
         Product.fromJson(p as Json),
@@ -128,59 +128,88 @@ class ApiClient {
     if (token case final token?) 'Authorization': 'Bearer $token',
   };
 
-  Future<String> uploadPhoto(Uint8List bytes) async => _parse(
-    await _send('POST', '/v1/media?purpose=wash_photo', bytes),
+  Future<String> uploadPhoto(
+    Uint8List bytes, {
+    String purpose = 'wash_photo',
+  }) async => parse(
+    await send('POST', '/v1/media?purpose=$purpose', bytes),
     (json) => json['id'] as String,
   );
 
   Future<Bill> quote(Map<String, Object?> basket) async =>
-      _parse(await _send('POST', '/v1/quote', basket), Bill.fromJson);
+      parse(await send('POST', '/v1/quote', basket), Bill.fromJson);
 
   /// [key] makes it safe to send again after a lost connection. See [RetryKey].
   Future<Order> book(Map<String, Object?> booking, String key) async =>
-      _order(await _send('POST', '/v1/bookings', booking, key));
+      orderIn(await send('POST', '/v1/bookings', booking, key));
 
   Future<Order> orderProducts(Map<String, Object?> order, String key) async =>
-      _order(await _send('POST', '/v1/orders', order, key));
+      orderIn(await send('POST', '/v1/orders', order, key));
 
-  Future<OrderList> orders([String? cursor]) async => _parse(
-    await _send('GET', '/v1/orders${cursor == null ? '' : '?cursor=$cursor'}'),
-    (json) => OrderList([
-      for (final order in json['items'] as List<dynamic>)
-        Order.fromJson(order as Json),
+  Future<Paged<Order>> orders([String? cursor]) =>
+      paged('/v1/orders', cursor, Order.fromJson);
+
+  /// One page of a list. [path] may carry its own filters.
+  Future<Paged<T>> paged<T>(
+    String path,
+    String? cursor,
+    T Function(Json) item,
+  ) async => parse(
+    await send('GET', withQuery(path, {'cursor': cursor})),
+    (json) => Paged([
+      for (final entry in json['items'] as List<dynamic>) item(entry as Json),
     ], json['nextCursor'] as String?),
   );
 
+  Future<({int unread, Paged<Message> page})> messages([String? cursor]) async {
+    final json = await send(
+      'GET',
+      withQuery('/v1/notifications', {'cursor': cursor}),
+    );
+    return parse(
+      json,
+      (json) => (
+        unread: json['unread'] as int,
+        page: Paged([
+          for (final entry in json['items'] as List<dynamic>)
+            Message.fromJson(entry as Json),
+        ], json['nextCursor'] as String?),
+      ),
+    );
+  }
+
+  Future<void> markMessagesRead() => send('POST', '/v1/notifications/read');
+
   Future<Order> order(String id) async =>
-      _order(await _send('GET', '/v1/orders/$id'));
+      orderIn(await send('GET', '/v1/orders/$id'));
 
   Future<Order> cancelOrder(String id) async =>
-      _order(await _send('POST', '/v1/orders/$id/cancel'));
+      orderIn(await send('POST', '/v1/orders/$id/cancel'));
 
-  Future<Order> review(String id, int stars, String comment) async => _order(
-    await _send('POST', '/v1/orders/$id/review', {
+  Future<Order> review(String id, int stars, String comment) async => orderIn(
+    await send('POST', '/v1/orders/$id/review', {
       'stars': stars,
       'comment': comment,
     }),
   );
 
   Future<Loyalty> loyalty() async =>
-      _parse(await _send('GET', '/v1/loyalty'), Loyalty.fromJson);
+      parse(await send('GET', '/v1/loyalty'), Loyalty.fromJson);
 
   void close() => _http.close();
 
-  Order _order(Map<String, dynamic> json) =>
-      _parse(json, (json) => Order.fromJson(json['order'] as Json));
+  Order orderIn(Map<String, dynamic> json) =>
+      parse(json, (json) => Order.fromJson(json['order'] as Json));
 
   Future<Session> _session(String path, Map<String, String> body) async =>
-      _parse(await _send('POST', '/v1/auth/$path', body), Session.fromJson);
+      parse(await send('POST', '/v1/auth/$path', body), Session.fromJson);
 
-  Account _account(Map<String, dynamic> json) => _parse(
+  Account _account(Map<String, dynamic> json) => parse(
     json,
     (json) => Account.fromJson(json['user'] as Map<String, dynamic>),
   );
 
-  T _parse<T>(
+  T parse<T>(
     Map<String, dynamic> json,
     T Function(Map<String, dynamic>) parse,
   ) {
@@ -191,7 +220,8 @@ class ApiClient {
     }
   }
 
-  Future<Map<String, dynamic>> _send(
+  /// One request. Management calls live in the management app and use this too.
+  Future<Map<String, dynamic>> send(
     String method,
     String path, [
     Object? input,
@@ -262,4 +292,14 @@ class RetryKey {
     }
     return _key!;
   }
+}
+
+/// [path] with every value that is not null added to its query.
+String withQuery(String path, Map<String, Object?> values) {
+  final query = [
+    for (final MapEntry(:key, :value) in values.entries)
+      if (value != null) '$key=${Uri.encodeQueryComponent('$value')}',
+  ].join('&');
+  if (query.isEmpty) return path;
+  return '$path${path.contains('?') ? '&' : '?'}$query';
 }

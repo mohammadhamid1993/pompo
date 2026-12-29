@@ -586,4 +586,684 @@ class AppTextsAr extends AppTexts {
 
   @override
   String get errorPhoto => 'تعذّر استعمال هذه الصورة. جرّب صورة ثانية.';
+
+  @override
+  String get noName => 'زبون بدون اسم';
+
+  @override
+  String get coupon => 'كود الخصم';
+
+  @override
+  String get apply => 'تطبيق';
+
+  @override
+  String offerOff(String value) {
+    return 'خصم $value';
+  }
+
+  @override
+  String offerMinimum(String amount) {
+    return 'على $amount أو أكثر';
+  }
+
+  @override
+  String offerUntil(String day) {
+    return 'لغاية $day';
+  }
+
+  @override
+  String get inbox => 'الرسائل';
+
+  @override
+  String get inboxEmpty => 'ماكو رسائل بعد';
+
+  @override
+  String get errorEntry => 'هذا الحقل غير صحيح. راجعه وحاول مرة ثانية.';
+
+  @override
+  String get errorCouponInvalid => 'الكود غير صحيح أو انتهت مدته';
+
+  @override
+  String get errorCouponUsed => 'هذا الكود استُعمل بالكامل';
+
+  @override
+  String get errorCouponMinimum => 'المجموع أقل من الحد المطلوب لهذا الكود';
+
+  @override
+  String get errorCouponDay => 'هذا الكود ليوم آخر من الأسبوع';
+
+  @override
+  String get errorCouponItems => 'هذا الكود ما يشمل ما اخترته';
+
+  @override
+  String get errorCodeTaken => 'هذا الكود مستعمل في عرض آخر';
+
+  @override
+  String get errorPhoneInUse => 'هذا الرقم مسجل لزبون آخر';
+
+  @override
+  String get errorLaneBusy => 'توجد سيارة قيد الغسل. أكمل غسلها أولاً.';
+
+  @override
+  String get errorAlreadyPaid => 'هذا الطلب مدفوع مسبقاً';
+
+  @override
+  String get errorNotCompleted => 'أكمل الغسل قبل استلام المبلغ';
+
+  @override
+  String get errorTransition => 'تغيّرت الحالة. حدّث الصفحة وراجعها.';
+
+  @override
+  String get errorNotFound => 'ما عاد موجوداً';
+
+  @override
+  String get errorTendered => 'المبلغ المستلم أقل من المجموع';
+
+  @override
+  String get navOverview => 'نظرة عامة';
+
+  @override
+  String get navLane => 'الطابور';
+
+  @override
+  String get navCounter => 'طلب جديد';
+
+  @override
+  String get navOrders => 'الطلبات والفواتير';
+
+  @override
+  String get navCustomers => 'الزبائن';
+
+  @override
+  String get navServices => 'الخدمات والأسعار';
+
+  @override
+  String get navProducts => 'المنتجات والمخزون';
+
+  @override
+  String get navPromotions => 'العروض والكوبونات';
+
+  @override
+  String get navReports => 'الصندوق والتقارير';
+
+  @override
+  String get navReviews => 'التقييمات';
+
+  @override
+  String get navRequests => 'طلبات الزبائن';
+
+  @override
+  String get navSettings => 'إعدادات المحطة';
+
+  @override
+  String get menu => 'القائمة';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get thisWeek => 'هذا الأسبوع';
+
+  @override
+  String get thisMonth => 'هذا الشهر';
+
+  @override
+  String get customRange => 'مدة أخرى';
+
+  @override
+  String get sales => 'المبيعات';
+
+  @override
+  String washesDone(int count) {
+    return '$count غسلة';
+  }
+
+  @override
+  String get needsYou => 'تحتاج انتباهك';
+
+  @override
+  String get allDone => 'كل شيء تمام، ماكو شيء ينتظرك';
+
+  @override
+  String get todoLane => 'سيارات في الطابور اليوم';
+
+  @override
+  String get todoUnpaid => 'غسلات مكتملة تنتظر الدفع';
+
+  @override
+  String get todoHeld => 'طلبات منتجات للاستلام';
+
+  @override
+  String get todoLowStock => 'منتجات قاربت على النفاد';
+
+  @override
+  String get todoResets => 'طلبات استعادة كلمة المرور';
+
+  @override
+  String get todoClaims => 'لوحات تنتظر المراجعة';
+
+  @override
+  String get laneEmpty => 'الطابور فارغ';
+
+  @override
+  String get arrived => 'وصلت السيارة';
+
+  @override
+  String arrivedAt(String time) {
+    return 'وصلت $time';
+  }
+
+  @override
+  String get startWash => 'بدء الغسل';
+
+  @override
+  String get undoStart => 'تراجع عن البدء';
+
+  @override
+  String get completeWash => 'اكتمل الغسل';
+
+  @override
+  String get takeCash => 'استلام المبلغ';
+
+  @override
+  String get tendered => 'المبلغ المستلم من الزبون';
+
+  @override
+  String changeDue(String amount) {
+    return 'الباقي للزبون: $amount';
+  }
+
+  @override
+  String get exactAmount => 'المبلغ بالضبط';
+
+  @override
+  String get sendInvoice => 'إرسال الفاتورة على واتساب';
+
+  @override
+  String get walkIn => 'دخول مباشر';
+
+  @override
+  String get booking => 'حجز موعد';
+
+  @override
+  String get productSale => 'بيع منتجات';
+
+  @override
+  String get findCustomer => 'ابحث بالاسم أو الهاتف أو اللوحة';
+
+  @override
+  String get scanQr => 'مسح كود الزبون';
+
+  @override
+  String get scanHelp => 'وجّه الكاميرا نحو كود الزبون';
+
+  @override
+  String get cameraFailed =>
+      'تعذّر فتح الكاميرا. اسمح باستعمالها من إعدادات المتصفح أو ابحث برقم الهاتف.';
+
+  @override
+  String get customerNotFound => 'ماكو زبون بهذه البيانات';
+
+  @override
+  String get newCustomer => 'زبون جديد';
+
+  @override
+  String get editCustomer => 'تعديل بيانات الزبون';
+
+  @override
+  String get phoneChangeNote => 'تغيير الرقم يسجّل خروج الزبون من كل أجهزته.';
+
+  @override
+  String get noAccount => 'ما فتح حساباً في التطبيق بعد';
+
+  @override
+  String get changeCustomer => 'تغيير الزبون';
+
+  @override
+  String get register => 'تسجيل';
+
+  @override
+  String get sellNow => 'بيع واستلام المبلغ';
+
+  @override
+  String get allOrders => 'الكل';
+
+  @override
+  String get dueOrders => 'تنتظر الدفع';
+
+  @override
+  String get paidOrders => 'مدفوعة';
+
+  @override
+  String get cancelledOrders => 'ملغاة';
+
+  @override
+  String get findOrder => 'ابحث برقم الطلب أو الفاتورة';
+
+  @override
+  String get nothingFound => 'ماكو نتائج';
+
+  @override
+  String get correctStamps => 'تصحيح عدد الغسلات';
+
+  @override
+  String get stampsToAdd => 'كم غسلة؟ (مثلاً 2 أو -1)';
+
+  @override
+  String get reason => 'السبب';
+
+  @override
+  String stampsNow(int count) {
+    return '$count غسلات محسوبة';
+  }
+
+  @override
+  String get recentOrders => 'آخر الطلبات';
+
+  @override
+  String get addService => 'إضافة خدمة';
+
+  @override
+  String get editService => 'تعديل الخدمة';
+
+  @override
+  String get nameAr => 'الاسم بالعربية';
+
+  @override
+  String get nameEn => 'الاسم بالإنكليزية';
+
+  @override
+  String get nameCkb => 'الاسم بالكردية';
+
+  @override
+  String get descriptionAr => 'الوصف بالعربية';
+
+  @override
+  String get descriptionEn => 'الوصف بالإنكليزية';
+
+  @override
+  String get descriptionCkb => 'الوصف بالكردية';
+
+  @override
+  String get visible => 'ظاهر للزبائن';
+
+  @override
+  String get hidden => 'مخفي';
+
+  @override
+  String get countsAsWash => 'تُحسب غسلة في برنامج الولاء';
+
+  @override
+  String get icon => 'الرمز';
+
+  @override
+  String get position => 'الترتيب في القائمة';
+
+  @override
+  String get pricesAndTimes => 'السعر والمدة لكل حجم';
+
+  @override
+  String get pricesNote =>
+      'اترك السعر فارغاً إذا كانت الخدمة غير متاحة لهذا الحجم.';
+
+  @override
+  String get priceIqd => 'السعر بالدينار';
+
+  @override
+  String get durationMin => 'المدة بالدقائق';
+
+  @override
+  String get pictures => 'الصور';
+
+  @override
+  String get addProduct => 'إضافة منتج';
+
+  @override
+  String get editProduct => 'تعديل المنتج';
+
+  @override
+  String get category => 'الصنف';
+
+  @override
+  String get lowStockAt => 'نبّهني عندما يصل المخزون إلى';
+
+  @override
+  String get lowStock => 'قارب على النفاد';
+
+  @override
+  String get stock => 'المخزون';
+
+  @override
+  String get changeStock => 'تعديل المخزون';
+
+  @override
+  String get stockAdd => 'بضاعة وصلت';
+
+  @override
+  String get stockCorrect => 'تصحيح بعد الجرد';
+
+  @override
+  String get quantity => 'الكمية';
+
+  @override
+  String get quantityCorrect => 'الفرق (مثلاً 3 أو -2)';
+
+  @override
+  String get stockLog => 'سجل الحركة';
+
+  @override
+  String get moveRestock => 'بضاعة وصلت';
+
+  @override
+  String get moveSale => 'بيع أو حجز';
+
+  @override
+  String get moveReturn => 'رجعت بعد إلغاء';
+
+  @override
+  String get moveCorrection => 'تصحيح';
+
+  @override
+  String get addPromotion => 'إضافة عرض';
+
+  @override
+  String get editPromotion => 'تعديل العرض';
+
+  @override
+  String get noPromotions => 'ماكو عروض بعد';
+
+  @override
+  String get byItself => 'عرض تلقائي للجميع';
+
+  @override
+  String get withCode => 'بكود خصم';
+
+  @override
+  String get codeHint => '3 إلى 20 حرفاً أو رقماً إنكليزياً';
+
+  @override
+  String get percent => 'نسبة مئوية';
+
+  @override
+  String get fixedAmount => 'مبلغ ثابت';
+
+  @override
+  String get percentValue => 'النسبة %';
+
+  @override
+  String get amountValue => 'مبلغ الخصم بالدينار';
+
+  @override
+  String get minTotal => 'أقل مجموع للطلب (0 بدون حد)';
+
+  @override
+  String get anyDay => 'كل الأيام';
+
+  @override
+  String get weekdayOnly => 'يوم محدد من الأسبوع';
+
+  @override
+  String get startsOn => 'يبدأ يوم';
+
+  @override
+  String get endsOn => 'آخر يوم';
+
+  @override
+  String get noLimit => 'بدون تحديد';
+
+  @override
+  String get maxUses => 'عدد مرات الاستعمال كلها (فارغ بدون حد)';
+
+  @override
+  String get maxUsesPerUser => 'لكل زبون (فارغ بدون حد)';
+
+  @override
+  String get appliesTo => 'يشمل';
+
+  @override
+  String get appliesAll => 'كل الطلب';
+
+  @override
+  String get appliesServices => 'الخدمات';
+
+  @override
+  String get appliesProducts => 'المنتجات';
+
+  @override
+  String get appliesSelected => 'أختار بنفسي';
+
+  @override
+  String usedTimes(int count) {
+    return 'استُعمل $count مرة';
+  }
+
+  @override
+  String get active => 'مفعّل';
+
+  @override
+  String get stopped => 'متوقف';
+
+  @override
+  String get receipts => 'فواتير مدفوعة';
+
+  @override
+  String get completedWashes => 'غسلات مكتملة';
+
+  @override
+  String get walkIns => 'منها دخول مباشر';
+
+  @override
+  String get discountsGiven => 'الخصومات';
+
+  @override
+  String get freeWashesGiven => 'غسلات مجانية';
+
+  @override
+  String get cancelledWashes => 'حجوزات ملغاة';
+
+  @override
+  String get noShows => 'منها لم يحضر الزبون';
+
+  @override
+  String get salesByDay => 'المبيعات حسب اليوم';
+
+  @override
+  String get salesByMonth => 'المبيعات حسب الشهر';
+
+  @override
+  String get date => 'التاريخ';
+
+  @override
+  String get item => 'البند';
+
+  @override
+  String get amount => 'المبلغ';
+
+  @override
+  String get cashReceived => 'سجل الاستلام النقدي';
+
+  @override
+  String get noSales => 'ماكو مبيعات في هذه المدة';
+
+  @override
+  String get noReviews => 'ماكو تقييمات بعد';
+
+  @override
+  String averageStars(String average) {
+    return '$average من 5';
+  }
+
+  @override
+  String get newMessage => 'رسالة جديدة';
+
+  @override
+  String get messagesNote =>
+      'تصل الرسالة إلى صندوق الرسائل داخل تطبيق كل زبون لديه حساب، بلغته.';
+
+  @override
+  String get titleAr => 'العنوان بالعربية';
+
+  @override
+  String get titleEn => 'العنوان بالإنكليزية';
+
+  @override
+  String get titleCkb => 'العنوان بالكردية';
+
+  @override
+  String get bodyAr => 'النص بالعربية';
+
+  @override
+  String get bodyEn => 'النص بالإنكليزية';
+
+  @override
+  String get bodyCkb => 'النص بالكردية';
+
+  @override
+  String get sendNow => 'إرسال الآن';
+
+  @override
+  String get sendLater => 'إرسال في وقت لاحق';
+
+  @override
+  String get sendAsk => 'إرسال هذه الرسالة إلى كل الزبائن؟';
+
+  @override
+  String get send => 'إرسال';
+
+  @override
+  String get schedule => 'جدولة';
+
+  @override
+  String scheduledFor(String time) {
+    return 'مجدولة: $time';
+  }
+
+  @override
+  String sentTo(int recipients, int readers) {
+    return 'وصلت إلى $recipients، قرأها $readers';
+  }
+
+  @override
+  String get passwordRequests => 'استعادة كلمة المرور';
+
+  @override
+  String get makeCode => 'إنشاء كود';
+
+  @override
+  String get newCode => 'كود جديد';
+
+  @override
+  String codeSentUntil(String time) {
+    return 'أُنشئ كود صالح لغاية $time';
+  }
+
+  @override
+  String get codeOnce =>
+      'يظهر الكود هنا مرة واحدة. أرسله إلى الزبون على واتساب.';
+
+  @override
+  String get sendOnWhatsApp => 'إرسال على واتساب';
+
+  @override
+  String resetMessage(String name, String code) {
+    return 'مرحباً $name، كود استعادة حسابك في بومبو هو $code. صالح لمدة ساعة واحدة. لا تعطه لأحد.';
+  }
+
+  @override
+  String get dismiss => 'تجاهل';
+
+  @override
+  String get dismissAsk => 'تجاهل هذا الطلب؟';
+
+  @override
+  String get plateRequests => 'لوحات مسجلة لزبون آخر';
+
+  @override
+  String claimWants(String name) {
+    return '$name يقول إن السيارة له الآن';
+  }
+
+  @override
+  String claimHas(String name) {
+    return 'مسجلة حالياً لـ $name';
+  }
+
+  @override
+  String get claimNote => 'راجع سنوية السيارة قبل الموافقة.';
+
+  @override
+  String get approve => 'موافقة ونقل اللوحة';
+
+  @override
+  String get reject => 'رفض';
+
+  @override
+  String get noRequests => 'ماكو طلبات';
+
+  @override
+  String get pauseBookings => 'إيقاف استقبال الحجوزات مؤقتاً';
+
+  @override
+  String get hoursTitle => 'أيام وساعات العمل';
+
+  @override
+  String get opens => 'يفتح';
+
+  @override
+  String get closes => 'يغلق';
+
+  @override
+  String get breaksTitle => 'أوقات الاستراحة';
+
+  @override
+  String get addBreak => 'إضافة استراحة';
+
+  @override
+  String get closuresTitle => 'أيام الإغلاق والعطل';
+
+  @override
+  String get addClosure => 'إضافة إغلاق';
+
+  @override
+  String get closureReason => 'سبب الإغلاق (اختياري)';
+
+  @override
+  String get queueRules => 'قواعد الحجز والطابور';
+
+  @override
+  String get slotStep => 'الفاصل بين المواعيد بالدقائق';
+
+  @override
+  String get lateGrace => 'دقائق السماح للمتأخر';
+
+  @override
+  String get reminderMin => 'دقائق التذكير قبل الموعد';
+
+  @override
+  String get daysAhead => 'كم يوماً مقدماً يمكن الحجز';
+
+  @override
+  String get outsideHoursTitle => 'حجوزات خارج أوقات العمل';
+
+  @override
+  String get outsideHoursNote =>
+      'هذه الحجوزات لم تُلغَ. اتصل بأصحابها أو ألغها بنفسك.';
+
+  @override
+  String get saved => 'تم الحفظ';
+
+  @override
+  String get unsaved => 'توجد تغييرات لم تُحفظ';
+
+  @override
+  String get leaveAsk => 'الخروج بدون حفظ التغييرات؟';
+
+  @override
+  String get leave => 'خروج';
+
+  @override
+  String get add => 'إضافة';
+
+  @override
+  String get edit => 'تعديل';
 }

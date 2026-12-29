@@ -280,5 +280,331 @@
   "errorOutOfStock": "الكمية المطلوبة ما عادت متوفرة",
   "errorNoFreeWash": "ما عندك غسلة مجانية متاحة لهذا الحجز",
   "errorTooLateToCancel": "ما يمكن الإلغاء بعد بدء الغسيل",
-  "errorPhoto": "تعذّر استعمال هذه الصورة. جرّب صورة ثانية."
+  "errorPhoto": "تعذّر استعمال هذه الصورة. جرّب صورة ثانية.",
+  "noName": "زبون بدون اسم",
+  "coupon": "كود الخصم",
+  "apply": "تطبيق",
+  "offerOff": "خصم {value}",
+  "@offerOff": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "offerMinimum": "على {amount} أو أكثر",
+  "@offerMinimum": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offerUntil": "لغاية {day}",
+  "@offerUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "inbox": "الرسائل",
+  "inboxEmpty": "ماكو رسائل بعد",
+  "errorEntry": "هذا الحقل غير صحيح. راجعه وحاول مرة ثانية.",
+  "errorCouponInvalid": "الكود غير صحيح أو انتهت مدته",
+  "errorCouponUsed": "هذا الكود استُعمل بالكامل",
+  "errorCouponMinimum": "المجموع أقل من الحد المطلوب لهذا الكود",
+  "errorCouponDay": "هذا الكود ليوم آخر من الأسبوع",
+  "errorCouponItems": "هذا الكود ما يشمل ما اخترته",
+  "errorCodeTaken": "هذا الكود مستعمل في عرض آخر",
+  "errorPhoneInUse": "هذا الرقم مسجل لزبون آخر",
+  "errorLaneBusy": "توجد سيارة قيد الغسل. أكمل غسلها أولاً.",
+  "errorAlreadyPaid": "هذا الطلب مدفوع مسبقاً",
+  "errorNotCompleted": "أكمل الغسل قبل استلام المبلغ",
+  "errorTransition": "تغيّرت الحالة. حدّث الصفحة وراجعها.",
+  "errorNotFound": "ما عاد موجوداً",
+  "errorTendered": "المبلغ المستلم أقل من المجموع",
+  "navOverview": "نظرة عامة",
+  "navLane": "الطابور",
+  "navCounter": "طلب جديد",
+  "navOrders": "الطلبات والفواتير",
+  "navCustomers": "الزبائن",
+  "navServices": "الخدمات والأسعار",
+  "navProducts": "المنتجات والمخزون",
+  "navPromotions": "العروض والكوبونات",
+  "navReports": "الصندوق والتقارير",
+  "navReviews": "التقييمات",
+  "navRequests": "طلبات الزبائن",
+  "navSettings": "إعدادات المحطة",
+  "menu": "القائمة",
+  "today": "اليوم",
+  "thisWeek": "هذا الأسبوع",
+  "thisMonth": "هذا الشهر",
+  "customRange": "مدة أخرى",
+  "sales": "المبيعات",
+  "washesDone": "{count} غسلة",
+  "@washesDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "needsYou": "تحتاج انتباهك",
+  "allDone": "كل شيء تمام، ماكو شيء ينتظرك",
+  "todoLane": "سيارات في الطابور اليوم",
+  "todoUnpaid": "غسلات مكتملة تنتظر الدفع",
+  "todoHeld": "طلبات منتجات للاستلام",
+  "todoLowStock": "منتجات قاربت على النفاد",
+  "todoResets": "طلبات استعادة كلمة المرور",
+  "todoClaims": "لوحات تنتظر المراجعة",
+  "laneEmpty": "الطابور فارغ",
+  "arrived": "وصلت السيارة",
+  "arrivedAt": "وصلت {time}",
+  "@arrivedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "startWash": "بدء الغسل",
+  "undoStart": "تراجع عن البدء",
+  "completeWash": "اكتمل الغسل",
+  "takeCash": "استلام المبلغ",
+  "tendered": "المبلغ المستلم من الزبون",
+  "changeDue": "الباقي للزبون: {amount}",
+  "@changeDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "exactAmount": "المبلغ بالضبط",
+  "sendInvoice": "إرسال الفاتورة على واتساب",
+  "walkIn": "دخول مباشر",
+  "booking": "حجز موعد",
+  "productSale": "بيع منتجات",
+  "findCustomer": "ابحث بالاسم أو الهاتف أو اللوحة",
+  "scanQr": "مسح كود الزبون",
+  "scanHelp": "وجّه الكاميرا نحو كود الزبون",
+  "cameraFailed": "تعذّر فتح الكاميرا. اسمح باستعمالها من إعدادات المتصفح أو ابحث برقم الهاتف.",
+  "customerNotFound": "ماكو زبون بهذه البيانات",
+  "newCustomer": "زبون جديد",
+  "editCustomer": "تعديل بيانات الزبون",
+  "phoneChangeNote": "تغيير الرقم يسجّل خروج الزبون من كل أجهزته.",
+  "noAccount": "ما فتح حساباً في التطبيق بعد",
+  "changeCustomer": "تغيير الزبون",
+  "register": "تسجيل",
+  "sellNow": "بيع واستلام المبلغ",
+  "allOrders": "الكل",
+  "dueOrders": "تنتظر الدفع",
+  "paidOrders": "مدفوعة",
+  "cancelledOrders": "ملغاة",
+  "findOrder": "ابحث برقم الطلب أو الفاتورة",
+  "nothingFound": "ماكو نتائج",
+  "correctStamps": "تصحيح عدد الغسلات",
+  "stampsToAdd": "كم غسلة؟ (مثلاً 2 أو -1)",
+  "reason": "السبب",
+  "stampsNow": "{count} غسلات محسوبة",
+  "@stampsNow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recentOrders": "آخر الطلبات",
+  "addService": "إضافة خدمة",
+  "editService": "تعديل الخدمة",
+  "nameAr": "الاسم بالعربية",
+  "nameEn": "الاسم بالإنكليزية",
+  "nameCkb": "الاسم بالكردية",
+  "descriptionAr": "الوصف بالعربية",
+  "descriptionEn": "الوصف بالإنكليزية",
+  "descriptionCkb": "الوصف بالكردية",
+  "visible": "ظاهر للزبائن",
+  "hidden": "مخفي",
+  "countsAsWash": "تُحسب غسلة في برنامج الولاء",
+  "icon": "الرمز",
+  "position": "الترتيب في القائمة",
+  "pricesAndTimes": "السعر والمدة لكل حجم",
+  "pricesNote": "اترك السعر فارغاً إذا كانت الخدمة غير متاحة لهذا الحجم.",
+  "priceIqd": "السعر بالدينار",
+  "durationMin": "المدة بالدقائق",
+  "pictures": "الصور",
+  "addProduct": "إضافة منتج",
+  "editProduct": "تعديل المنتج",
+  "category": "الصنف",
+  "lowStockAt": "نبّهني عندما يصل المخزون إلى",
+  "lowStock": "قارب على النفاد",
+  "stock": "المخزون",
+  "changeStock": "تعديل المخزون",
+  "stockAdd": "بضاعة وصلت",
+  "stockCorrect": "تصحيح بعد الجرد",
+  "quantity": "الكمية",
+  "quantityCorrect": "الفرق (مثلاً 3 أو -2)",
+  "stockLog": "سجل الحركة",
+  "moveRestock": "بضاعة وصلت",
+  "moveSale": "بيع أو حجز",
+  "moveReturn": "رجعت بعد إلغاء",
+  "moveCorrection": "تصحيح",
+  "addPromotion": "إضافة عرض",
+  "editPromotion": "تعديل العرض",
+  "noPromotions": "ماكو عروض بعد",
+  "byItself": "عرض تلقائي للجميع",
+  "withCode": "بكود خصم",
+  "codeHint": "3 إلى 20 حرفاً أو رقماً إنكليزياً",
+  "percent": "نسبة مئوية",
+  "fixedAmount": "مبلغ ثابت",
+  "percentValue": "النسبة %",
+  "amountValue": "مبلغ الخصم بالدينار",
+  "minTotal": "أقل مجموع للطلب (0 بدون حد)",
+  "anyDay": "كل الأيام",
+  "weekdayOnly": "يوم محدد من الأسبوع",
+  "startsOn": "يبدأ يوم",
+  "endsOn": "آخر يوم",
+  "noLimit": "بدون تحديد",
+  "maxUses": "عدد مرات الاستعمال كلها (فارغ بدون حد)",
+  "maxUsesPerUser": "لكل زبون (فارغ بدون حد)",
+  "appliesTo": "يشمل",
+  "appliesAll": "كل الطلب",
+  "appliesServices": "الخدمات",
+  "appliesProducts": "المنتجات",
+  "appliesSelected": "أختار بنفسي",
+  "usedTimes": "استُعمل {count} مرة",
+  "@usedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "active": "مفعّل",
+  "stopped": "متوقف",
+  "receipts": "فواتير مدفوعة",
+  "completedWashes": "غسلات مكتملة",
+  "walkIns": "منها دخول مباشر",
+  "discountsGiven": "الخصومات",
+  "freeWashesGiven": "غسلات مجانية",
+  "cancelledWashes": "حجوزات ملغاة",
+  "noShows": "منها لم يحضر الزبون",
+  "salesByDay": "المبيعات حسب اليوم",
+  "salesByMonth": "المبيعات حسب الشهر",
+  "date": "التاريخ",
+  "item": "البند",
+  "amount": "المبلغ",
+  "cashReceived": "سجل الاستلام النقدي",
+  "noSales": "ماكو مبيعات في هذه المدة",
+  "noReviews": "ماكو تقييمات بعد",
+  "averageStars": "{average} من 5",
+  "@averageStars": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      }
+    }
+  },
+  "newMessage": "رسالة جديدة",
+  "messagesNote": "تصل الرسالة إلى صندوق الرسائل داخل تطبيق كل زبون لديه حساب، بلغته.",
+  "titleAr": "العنوان بالعربية",
+  "titleEn": "العنوان بالإنكليزية",
+  "titleCkb": "العنوان بالكردية",
+  "bodyAr": "النص بالعربية",
+  "bodyEn": "النص بالإنكليزية",
+  "bodyCkb": "النص بالكردية",
+  "sendNow": "إرسال الآن",
+  "sendLater": "إرسال في وقت لاحق",
+  "sendAsk": "إرسال هذه الرسالة إلى كل الزبائن؟",
+  "send": "إرسال",
+  "schedule": "جدولة",
+  "scheduledFor": "مجدولة: {time}",
+  "@scheduledFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sentTo": "وصلت إلى {recipients}، قرأها {readers}",
+  "@sentTo": {
+    "placeholders": {
+      "recipients": {
+        "type": "int"
+      },
+      "readers": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordRequests": "استعادة كلمة المرور",
+  "makeCode": "إنشاء كود",
+  "newCode": "كود جديد",
+  "codeSentUntil": "أُنشئ كود صالح لغاية {time}",
+  "@codeSentUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "codeOnce": "يظهر الكود هنا مرة واحدة. أرسله إلى الزبون على واتساب.",
+  "sendOnWhatsApp": "إرسال على واتساب",
+  "resetMessage": "مرحباً {name}، كود استعادة حسابك في بومبو هو {code}. صالح لمدة ساعة واحدة. لا تعطه لأحد.",
+  "@resetMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "dismiss": "تجاهل",
+  "dismissAsk": "تجاهل هذا الطلب؟",
+  "plateRequests": "لوحات مسجلة لزبون آخر",
+  "claimWants": "{name} يقول إن السيارة له الآن",
+  "@claimWants": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "claimHas": "مسجلة حالياً لـ {name}",
+  "@claimHas": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "claimNote": "راجع سنوية السيارة قبل الموافقة.",
+  "approve": "موافقة ونقل اللوحة",
+  "reject": "رفض",
+  "noRequests": "ماكو طلبات",
+  "pauseBookings": "إيقاف استقبال الحجوزات مؤقتاً",
+  "hoursTitle": "أيام وساعات العمل",
+  "opens": "يفتح",
+  "closes": "يغلق",
+  "breaksTitle": "أوقات الاستراحة",
+  "addBreak": "إضافة استراحة",
+  "closuresTitle": "أيام الإغلاق والعطل",
+  "addClosure": "إضافة إغلاق",
+  "closureReason": "سبب الإغلاق (اختياري)",
+  "queueRules": "قواعد الحجز والطابور",
+  "slotStep": "الفاصل بين المواعيد بالدقائق",
+  "lateGrace": "دقائق السماح للمتأخر",
+  "reminderMin": "دقائق التذكير قبل الموعد",
+  "daysAhead": "كم يوماً مقدماً يمكن الحجز",
+  "outsideHoursTitle": "حجوزات خارج أوقات العمل",
+  "outsideHoursNote": "هذه الحجوزات لم تُلغَ. اتصل بأصحابها أو ألغها بنفسك.",
+  "saved": "تم الحفظ",
+  "unsaved": "توجد تغييرات لم تُحفظ",
+  "leaveAsk": "الخروج بدون حفظ التغييرات؟",
+  "leave": "خروج",
+  "add": "إضافة",
+  "edit": "تعديل"
 }
